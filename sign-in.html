@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign In - Lodgemate</title>
+    <!-- Added FontAwesome CDN to render the eye icon natively -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         * {
@@ -78,6 +80,13 @@
             margin-bottom: 0.5rem;
         }
 
+        /* Password wrapper for relative eye positioning */
+        .password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
         input {
             width: 100%;
             padding: 0.8rem 1rem;
@@ -88,11 +97,29 @@
             transition: all 0.2s ease;
         }
 
+        /* Add right padding to the password field so text won't clip under the eye button */
+        #password {
+            padding-right: 2.75rem;
+        }
+
         input:focus {
             outline: none;
             background-color: white;
             border-color: #4f46e5;
             box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 1rem;
+            color: #64748b;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: color 0.2s;
+        }
+
+        .toggle-password:hover {
+            color: #4f46e5;
         }
 
         .error-message {
@@ -170,17 +197,23 @@
             <form id="loginForm">
                 <div class="form-group">
                     <label for="email">Email address</label>
-                    <input type="email" id="email" placeholder="name@university.edu" required>
+                    <!-- UPDATED: Cleaned placeholder -->
+                    <input type="email" id="email" placeholder="Enter your email address" required>
                 </div>
                 
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input type="password" id="password" placeholder="••••••••" required>
+                    <div class="password-wrapper">
+                        <!-- UPDATED: Cleaned placeholder -->
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                        <!-- NEW: Clickable font-awesome eye icon -->
+                        <i class="fas fa-eye toggle-password" id="eyeIcon"></i>
+                    </div>
                 </div>
 
                 <div class="error-message" id="loginError"></div>
                 
-                <button type="submit" class="btn-primary">Sign In</button>
+                <button type="submit" class="btn-primary" id="loginBtn">Sign In</button>
                 
                 <div class="link-group">
                     <a href="forgot-password.html">Forgot password?</a>
@@ -197,29 +230,73 @@
     <script type="module">
         import { supabase } from './supabase.js';
 
+        const passwordInput = document.getElementById('password');
+        const eyeIcon = document.getElementById('eyeIcon');
+        const loginBtn = document.getElementById('loginBtn');
+
+        // Feature Toggle: Visibility Switcher Logic
+        eyeIcon.addEventListener('click', () => {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+            }
+        });
+
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             
             const email = document.getElementById('email').value.trim();
-            const password = document.getElementById('password').value;
+            const password = passwordInput.value;
             const errorDiv = document.getElementById('loginError');
             
             // Clear prior states
             errorDiv.style.display = 'none';
+            loginBtn.innerText = "Signing in...";
+            loginBtn.disabled = true;
 
-            // Use Supabase to authenticate user credentials
-            const { data, error } = await supabase.auth.signInWithPassword({
-                email: email,
-                password: password,
-            });
+            try {
+                // Use Supabase to authenticate user credentials
+                const { data, error } = await supabase.auth.signInWithPassword({
+                    email: email,
+                    password: password,
+                });
 
-            if (error) {
-                // If wrong password, wrong email, or email unverified
+                if (error) throw error;
+
+                // --- DYNAMIC HEADER TRACKING FLOW ---
+                // Fetch the agent table parameters matching this user's profile row details
+                const { data: agentData, error: dbError } = await supabase
+                    .from('agents')
+                    .select('image_url')
+                    .eq('email', data.user.email)
+                    .maybeSingle();
+
+                // Build a state reference object to guide the home feed layout render
+                const lodgemateUser = {
+                    email: data.user.email,
+                    uid: data.user.id,
+                    isAgent: !!(agentData && agentData.image_url),
+                    avatar: agentData ? agentData.image_url : null
+                };
+
+                // Store state locally so home.html instantly updates its action layout components
+                localStorage.setItem('lodgemate_user', JSON.stringify(lodgemateUser));
+                localStorage.setItem('isLoggedIn', 'true');
+
+                // Route back to operational views
+                window.location.href = 'home.html';
+
+            } catch (error) {
                 errorDiv.innerText = error.message;
                 errorDiv.style.display = 'block';
-            } else {
-                // Successful login! Direct them straight to your main dashboard page
-                window.location.href = 'home.html';
+            } finally {
+                loginBtn.innerText = "Sign In";
+                loginBtn.disabled = false;
             }
         });
     </script>
