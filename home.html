@@ -15,15 +15,13 @@
         }
 
         body {
-            background-color: #f1f5f9;
+            background-color: #f8fafc;
             display: flex;
             justify-content: center;
-            align-items: center;
             min-height: 100vh;
-            overflow: hidden;
+            overflow-x: hidden;
         }
 
-        /* Enforced Sandbox Viewport Wrapper Shell */
         .mobile-container {
             width: 100%;
             max-width: 420px;
@@ -32,90 +30,76 @@
             display: flex;
             flex-direction: column;
             position: relative;
-            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
-            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
         }
 
-        /* Combined Structural Header Container Box */
+        /* Header */
         .header {
             background: white;
-            padding: 16px;
+            padding: 15px 20px;
             display: flex;
-            flex-direction: column;
             gap: 12px;
-            border-bottom: 1px solid #e2e8f0;
-            z-index: 100;
-            flex-shrink: 0;
-        }
-
-        .header-top-row {
-            display: flex;
             align-items: center;
-            gap: 10px;
-            position: relative;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        /* Search wrapper holding the autosuggest engine components */
-        .search-wrapper {
-            flex: 1;
+        .search-row {
+            display: flex;
+            width: 100%;
+            gap: 10px;
+            align-items: center;
             position: relative;
         }
 
         .search-container {
+            flex: 1;
             position: relative;
-            width: 100%;
         }
 
         .search-container i {
             position: absolute;
-            left: 14px;
+            left: 12px;
             top: 50%;
             transform: translateY(-50%);
             color: #94a3b8;
-            font-size: 0.95rem;
         }
 
         .search-input {
             width: 100%;
-            padding: 11px 14px 11px 38px;
-            border-radius: 14px;
+            padding: 10px 10px 10px 35px;
+            border-radius: 12px;
             border: 1px solid #e2e8f0;
             background: #f1f5f9;
             font-size: 0.9rem;
-            font-weight: 500;
             outline: none;
-            transition: all 0.2s ease;
         }
 
-        .search-input:focus {
-            background: white;
-            border-color: #4f46e5;
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
-        }
-
-        /* Live Dropdown Suggestion Box Wrapper */
+        /* Suggestions Box */
         .suggestions-box {
             position: absolute;
-            top: calc(100% + 5px);
+            top: 100%;
             left: 0;
             width: 100%;
             background: white;
             border-radius: 12px;
             border: 1px solid #e2e8f0;
-            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
             max-height: 200px;
             overflow-y: auto;
             display: none;
             z-index: 110;
+            margin-top: 5px;
         }
 
         .suggestion-item {
-            padding: 10px 14px;
-            font-size: 0.88rem;
+            padding: 10px 15px;
+            font-size: 0.9rem;
             color: #334155;
             cursor: pointer;
             border-bottom: 1px solid #f1f5f9;
-            transition: background 0.15s;
         }
 
         .suggestion-item:last-child {
@@ -124,91 +108,58 @@
 
         .suggestion-item:hover {
             background: #f1f5f9;
-            color: #4f46e5;
         }
 
-        /* Custom Campus Selector dropdown styling */
-        .campus-select-container {
-            position: relative;
-        }
-
+        /* Campus Select Dropdown Element */
         .campus-select {
-            appearance: none;
-            -webkit-appearance: none;
-            background-color: #4f46e5;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            background: #4f46e5;
             color: white;
-            padding: 11px 32px 11px 14px;
-            border-radius: 14px;
-            border: none;
             font-size: 0.85rem;
             font-weight: 600;
             outline: none;
             cursor: pointer;
-            transition: background 0.2s;
         }
 
-        .campus-select:hover {
-            background-color: #4338ca;
-        }
-
-        .campus-select-container::after {
-            content: "\f078";
-            font-family: "Font Awesome 5 Free";
-            font-weight: 900;
-            font-size: 0.7rem;
-            color: white;
-            position: absolute;
-            right: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            pointer-events: none;
-        }
-
-        /* Scrollable Core Feed Grid Content Layout Area */
+        /* Agent Grid Area */
         .content-area {
             flex: 1;
-            padding: 16px;
+            padding: 20px;
             overflow-y: auto;
-            /* Cushion height prevents cards from sliding under the static nav bar bounds */
-            padding-bottom: 80px; 
+            padding-bottom: 80px; /* Keep space for static nav */
         }
 
         .agents-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            gap: 15px;
         }
 
         .agent-card {
             background: white;
-            border-radius: 18px;
-            padding: 16px 12px;
+            border-radius: 20px;
+            padding: 15px;
             text-align: center;
             border: 1px solid #e2e8f0;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-            transition: all 0.2s ease;
+            transition: transform 0.2s;
             cursor: pointer;
         }
 
-        .agent-card:active {
-            transform: scale(0.97);
-        }
-
         .agent-img-container {
-            width: 72px;
-            height: 72px;
+            width: 70px;
+            height: 70px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #6366f1, #4f46e5);
-            margin: 0 auto 12px;
+            background: #4f46e5;
+            margin: 0 auto 10px;
             overflow: hidden;
             border: 3px solid #f1f5f9;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-size: 1.4rem;
-            font-weight: 700;
-            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.15);
+            font-weight: bold;
         }
 
         .agent-img-container img {
@@ -220,48 +171,35 @@
         .agent-name {
             font-weight: 600;
             color: #1e293b;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             margin-bottom: 4px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
         }
 
-        .agent-badge {
-            display: inline-block;
-            background: #f1f5f9;
-            color: #475569;
-            font-size: 0.72rem;
-            padding: 2px 8px;
-            border-radius: 20px;
-            font-weight: 500;
-        }
-
-        /* Bottom Sheet Modal Backdrop System setup */
+        /* Bottom Sheet Modal Backdrop */
         .modal {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(15, 23, 42, 0.6);
+            background: rgba(15, 23, 42, 0.5);
             display: none;
             justify-content: center;
             align-items: flex-end;
             z-index: 1000;
-            backdrop-filter: blur(4px);
         }
 
+        /* Scrollable Half-thing Container */
         .modal-content {
             background: white;
             width: 100%;
             max-width: 420px;
-            height: 60vh;
+            height: 55vh;
             border-radius: 30px 30px 0 0;
-            padding: 16px 20px 24px 20px;
+            padding: 15px 20px 30px 20px;
             display: flex;
             flex-direction: column;
-            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: slideUp 0.3s ease-out;
         }
 
         @keyframes slideUp {
@@ -269,50 +207,58 @@
             to { transform: translateY(0); }
         }
 
+        /* Drag Handle indicator bar */
         .drag-handle {
-            width: 36px;
-            height: 4px;
+            width: 40px;
+            height: 5px;
             background: #cbd5e1;
             border-radius: 10px;
-            margin: 0 auto 16px auto;
+            margin: 0 auto 20px auto;
             flex-shrink: 0;
         }
 
+        /* Makes content inside the bottom sheet individually scrollable */
         .modal-scroll-area {
             flex: 1;
             overflow-y: auto;
+            padding-right: 4px;
         }
 
-        .modal-header { text-align: center; margin-bottom: 16px; }
+        .modal-header { text-align: center; margin-bottom: 20px; }
 
+        /* Container designed like a clickable profile picture button */
         .modal-img-container {
-            width: 90px;
-            height: 90px;
+            width: 100px;
+            height: 100px;
             border-radius: 50%;
-            margin: 0 auto 12px;
+            margin: 0 auto 15px;
             border: 4px solid #f1f5f9;
-            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            background: #4f46e5;
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-size: 1.8rem;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            font-size: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
             cursor: zoom-in;
+            transition: transform 0.2s;
+        }
+
+        .modal-img-container:active {
+            transform: scale(0.95);
         }
 
         .modal-img-container img { width: 100%; height: 100%; object-fit: cover; }
 
         .modal-desc {
             background: #f8fafc;
-            padding: 16px;
-            border-radius: 16px;
-            margin: 16px 0;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
             font-size: 0.9rem;
             line-height: 1.5;
             color: #475569;
-            border: 1px solid #f1f5f9;
         }
 
         .contact-btn {
@@ -321,151 +267,164 @@
             background: #25D366;
             color: white;
             border: none;
-            border-radius: 14px;
+            border-radius: 12px;
             font-weight: 700;
             text-decoration: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            font-size: 0.95rem;
-            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.2);
+            display: block;
+            text-align: center;
+            margin-top: 10px;
         }
 
         .close-btn {
             width: 100%;
             padding: 12px;
-            background: #f1f5f9;
-            color: #64748b;
+            background: #e2e8f0;
+            color: #475569;
             border: none;
-            border-radius: 14px;
+            border-radius: 12px;
             font-weight: 600;
             margin-top: 10px;
             cursor: pointer;
-            font-size: 0.9rem;
         }
 
-        /* Image Expander Lightbox Layer Structure */
+        /* Image Preview Lightbox Overlay system */
         .image-lightbox {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.95);
+            background: rgba(0, 0, 0, 0.9);
             display: none;
             justify-content: center;
             align-items: center;
             z-index: 2000;
             opacity: 0;
-            transition: opacity 0.2s ease;
+            transition: opacity 0.25s ease;
         }
 
-        .image-lightbox.active { display: flex; opacity: 1; }
-        .lightbox-img { max-width: 92%; max-height: 82vh; border-radius: 12px; transform: scale(0.95); transition: transform 0.2s ease; }
-        .image-lightbox.active .lightbox-img { transform: scale(1); }
-        .lightbox-close { position: absolute; top: 24px; right: 24px; color: white; font-size: 1.5rem; cursor: pointer; background: rgba(255,255,255,0.15); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .image-lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
 
-        /* STATIC BOTTOM NAVIGATION BAR CONFIGURATIONS */
-        .bottom-nav {
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            transform: scale(0.9);
+            transition: transform 0.25s ease;
+        }
+
+        .image-lightbox.active .lightbox-img {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
             position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            background: rgba(255,255,255,0.2);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Bottom Nav - RESTORED TO ORIGINAL LAYOUT STATIC DESIGN */
+        .bottom-nav {
+            background: white;
+            padding: 15px 0;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #e2e8f0;
+            position: sticky;
             bottom: 0;
             left: 0;
             width: 100%;
-            background: rgba(255, 255, 255, 0.98);
-            border-top: 1px solid #e2e8f0;
-            padding: 12px 0;
-            display: flex;
-            justify-content: space-around;
-            z-index: 500;
-            box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
-            flex-shrink: 0;
+            z-index: 100;
         }
 
         .nav-item {
             text-decoration: none;
             color: #94a3b8;
             text-align: center;
-            font-size: 0.78rem;
-            font-weight: 600;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            flex: 1; 
         }
 
         .nav-item.active { color: #4f46e5; }
-        .nav-item i { font-size: 1.35rem; }
+        .nav-item i { display: block; font-size: 1.4rem; margin-bottom: 4px; }
         
         .loading-text {
             grid-column: span 2;
             text-align: center;
-            padding: 40px 20px;
+            padding: 20px;
             color: #64748b;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
         }
     </style>
 </head>
 <body>
 
     <div class="mobile-container">
-        <!-- Interactive Header Area -->
         <div class="header">
-            <div class="header-top-row">
-                <div class="search-wrapper">
-                    <div class="search-container">
-                        <i class="fas fa-search"></i>
-                        <input type="text" class="search-input" id="searchInput" placeholder="Search Agents..." autocomplete="off">
-                    </div>
-                    <div class="suggestions-box" id="suggestionsBox"></div>
+            <div class="search-row">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search Agents..." autocomplete="off">
                 </div>
+                <!-- Suggestions Box mounting structure node -->
+                <div class="suggestions-box" id="suggestionsBox"></div>
                 
-                <!-- Campus Selection Filter -->
-                <div class="campus-select-container">
-                    <select class="campus-select" id="campusSelect">
-                        <option value="ALL">All Campus</option>
-                        <option value="ULI">Uli</option>
-                        <option value="AWKA">Awka</option>
-                        <option value="IGBARIAM">Igbariam</option>
-                    </select>
-                </div>
+                <!-- Campus Select dropdown selector -->
+                <select class="campus-select" id="campusSelect">
+                    <option value="ALL">All Campuses</option>
+                    <option value="ULI">Uli</option>
+                    <option value="AWKA">Awka</option>
+                    <option value="IGBARIAM">Igbariam</option>
+                </select>
             </div>
         </div>
 
-        <!-- Dynamic Scrollable Main Grid Display Area -->
         <div class="content-area">
             <div class="agents-grid" id="agentsGrid">
-                <div class="loading-text"><i class="fas fa-circle-notch fa-spin"></i> Loading platform managers...</div>
+                <div class="loading-text">Loading verified agents...</div>
             </div>
         </div>
 
-        <!-- LOCKED BOTTOM VIEW NAVBAR HOOK -->
         <div class="bottom-nav" id="bottomNav"></div>
     </div>
 
-    <!-- Agent Profile Bottom Sheet Overlay -->
+    <!-- Agent Profile Bottom Sheet Overlay Container -->
     <div class="modal" id="agentModal">
         <div class="modal-content" id="modalContent">
             <div class="drag-handle"></div>
+            
             <div class="modal-scroll-area">
                 <div class="modal-header">
                     <div class="modal-img-container" id="modalImgContainer"></div>
-                    <h2 id="modalName" style="color: #0f172a; font-size: 1.25rem; font-weight: 700;">Agent Name</h2>
-                    <span class="agent-badge" id="modalCampusBadge" style="margin-top: 6px;">Campus Location</span>
+                    <h2 id="modalName">Agent Name</h2>
                 </div>
                 <div class="modal-desc">
                     <p id="modalBio">Description goes here...</p>
                 </div>
                 <a href="#" class="contact-btn" id="whatsappBtn" target="_blank">
-                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                    <i class="fab fa-whatsapp"></i> Contact Agent
                 </a>
-                <button class="close-btn" id="closeModalBtn">Dismiss Profile</button>
+                <button class="close-btn" id="closeModalBtn">Close</button>
             </div>
         </div>
     </div>
 
-    <!-- Image Expander Lightbox Context Layer Overlay -->
+    <!-- Full Image Expander Lightbox Layer Structure -->
     <div class="image-lightbox" id="imageLightbox">
         <span class="lightbox-close" id="lightboxCloseBtn">&times;</span>
         <img src="" class="lightbox-img" id="lightboxImg">
@@ -474,10 +433,10 @@
     <script type="module">
         import { supabase } from './supabase.js';
 
-        // Static fallback placeholders
+        // Static fallback placeholders with campus matching markers
         const defaultAgents = [
-            { id: 'def-1', display_name: "Chidi Okafor", real_name: "Chidi Okafor", bio: "Expert in self-contain and flat lodges around Uli. 5 years experience.", whatsapp_number: "2348000000000", image_url: null, campus: "ULI" },
-            { id: 'def-2', display_name: "Emeka O.", real_name: "Emeka O.", bio: "Specializes in affordable student hostels near UNIZIK.", whatsapp_number: "2348000000000", image_url: null, campus: "AWKA" }
+            { id: 'def-1', display_name: "Chidi Okafor", bio: "Expert in self-contain and flat lodges around Uli. 5 years experience.", whatsapp_number: "2348000000000", image_url: null, campus: "ULI" },
+            { id: 'def-2', display_name: "Emeka O.", bio: "Specializes in affordable student hostels near UNIZIK.", whatsapp_number: "2348000000000", image_url: null, campus: "AWKA" }
         ];
 
         let localCachedAgentsList = [];
@@ -486,12 +445,7 @@
         function setupNavbar() {
             const bottomNav = document.getElementById('bottomNav');
             const userIsSignedIn = localStorage.getItem('isLoggedIn') === 'true';
-            let navHTML = `
-                <a href="home.html" class="nav-item active">
-                    <i class="fas fa-search"></i>
-                    <span>Find Agent</span>
-                </a>
-            `;
+            let navHTML = '';
 
             if (!userIsSignedIn) {
                 navHTML += `
@@ -499,28 +453,29 @@
                         <i class="fas fa-user-plus"></i>
                         <span>Become an Agent</span>
                     </a>
+                    <a href="updates.html" class="nav-item">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Updates</span>
+                    </a>
                 `;
             } else {
                 navHTML += `
+                    <a href="updates.html" class="nav-item">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Updates</span>
+                    </a>
                     <a href="profile.html" class="nav-item">
                         <i class="fas fa-user-circle"></i>
                         <span>Profile</span>
                     </a>
                 `;
             }
-            
-            navHTML += `
-                <a href="updates.html" class="nav-item">
-                    <i class="fas fa-newspaper"></i>
-                    <span>Updates</span>
-                </a>
-            `;
             bottomNav.innerHTML = navHTML;
         }
 
+        // Asynchronously streams profile lists directly from your Supabase backend
         async function fetchCloudAgents() {
             try {
-                // RESTORED: Fully queries all naming fields variations from database
                 const { data, error } = await supabase
                     .from('agents')
                     .select('id, display_name, real_name, bio, whatsapp_number, image_url, campus')
@@ -528,18 +483,14 @@
 
                 if (error) throw error;
 
-                const structuredData = (data || []).map(a => ({
-                    ...a,
-                    campus: (a.campus || 'ULI').toUpperCase()
-                }));
-
-                localCachedAgentsList = [...structuredData, ...defaultAgents];
-                executeMasterFilterPipeline();
+                // Restored original schema loading context safely
+                localCachedAgentsList = [...(data || []), ...defaultAgents];
+                applyFilters();
 
             } catch (error) {
                 console.error("Error connecting to database:", error);
                 localCachedAgentsList = [...defaultAgents];
-                executeMasterFilterPipeline();
+                applyFilters();
             }
         }
 
@@ -557,95 +508,93 @@
                 card.className = 'agent-card';
                 card.addEventListener('click', () => showAgent(agent));
 
-                // Safeguard lookup mapping across variants so records don't drop out
-                const finalName = agent.display_name || agent.real_name || 'Anonymous Agent';
-                const initialLetter = finalName.charAt(0).toUpperCase();
+                const initialLetter = (agent.display_name || agent.real_name || '?').charAt(0).toUpperCase();
                 const imgContent = agent.image_url 
-                    ? `<img src="${agent.image_url}" alt="Profile">` 
+                    ? `<img src="${agent.image_url}" alt="Agent Profile">` 
                     : `<span>${initialLetter}</span>`;
 
                 card.innerHTML = `
                     <div class="agent-img-container">${imgContent}</div>
-                    <div class="agent-name">${finalName}</div>
-                    <div class="agent-badge">${agent.campus || 'ULI'}</div>
+                    <div class="agent-name">${agent.display_name || agent.real_name}</div>
                 `;
                 grid.appendChild(card);
             });
         }
 
-        // --- SUGGESTION dropdown menu engine ---
+        // --- FILTER PIPELINE LOGIC (SEARCH & CAMPUS COMBINED) ---
         const searchInput = document.getElementById('searchInput');
+        const campusSelect = document.getElementById('campusSelect');
         const suggestionsBox = document.getElementById('suggestionsBox');
 
-        searchInput.addEventListener('input', () => {
+        function applyFilters() {
             const query = searchInput.value.toLowerCase().trim();
-            executeMasterFilterPipeline();
-            
+            const campusFilter = campusSelect.value.toUpperCase();
+
+            const filtered = localCachedAgentsList.filter(agent => {
+                const name = (agent.display_name || agent.real_name || '').toLowerCase();
+                const bio = (agent.bio || '').toLowerCase();
+                const agentCampus = (agent.campus || '').toUpperCase();
+
+                const matchesSearch = name.includes(query) || bio.includes(query);
+                const matchesCampus = (campusFilter === 'ALL') || (agentCampus === campusFilter);
+
+                return matchesSearch && matchesCampus;
+            });
+
+            renderAgents(filtered);
+        }
+
+        // --- AUTOSUGGEST DROPDOWN GENERATOR CODE ---
+        searchInput.addEventListener('input', () => {
+            applyFilters();
+            const query = searchInput.value.toLowerCase().trim();
+
             if (!query) {
                 suggestionsBox.style.display = 'none';
                 return;
             }
 
-            const matchedSuggestions = localCachedAgentsList.filter(agent => {
-                const nameText = (agent.display_name || agent.real_name || '').toLowerCase();
-                return nameText.startsWith(query);
+            // Find suggestions matching current query
+            const matches = localCachedAgentsList.filter(agent => {
+                const name = (agent.display_name || agent.real_name || '').toLowerCase();
+                return name.startsWith(query);
             });
 
-            if (matchedSuggestions.length === 0) {
+            if (matches.length === 0) {
                 suggestionsBox.style.display = 'none';
                 return;
             }
 
             suggestionsBox.innerHTML = '';
-            matchedSuggestions.slice(0, 5).forEach(agent => {
-                const visibleName = agent.display_name || agent.real_name;
-                const item = document.createElement('div');
-                item.className = 'suggestion-item';
-                item.innerText = visibleName;
-                
-                item.addEventListener('click', () => {
-                    searchInput.value = visibleName;
+            matches.slice(0, 5).forEach(agent => {
+                const nameText = agent.display_name || agent.real_name;
+                const div = document.createElement('div');
+                div.className = 'suggestion-item';
+                div.innerText = nameText;
+                div.addEventListener('click', () => {
+                    searchInput.value = nameText;
                     suggestionsBox.style.display = 'none';
-                    executeMasterFilterPipeline();
+                    applyFilters();
                 });
-                suggestionsBox.appendChild(item);
+                suggestionsBox.appendChild(div);
             });
 
             suggestionsBox.style.display = 'block';
         });
 
+        // Hide search suggestions when clicking outside field bounds
         document.addEventListener('click', (e) => {
             if (!searchInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
                 suggestionsBox.style.display = 'none';
             }
         });
 
-        // --- MASTER COMBINED DATA PIPELINE FILTERS ---
-        const campusSelect = document.getElementById('campusSelect');
-        campusSelect.addEventListener('change', executeMasterFilterPipeline);
+        campusSelect.addEventListener('change', applyFilters);
 
-        function executeMasterFilterPipeline() {
-            const searchQuery = searchInput.value.toLowerCase().trim();
-            const chosenCampus = campusSelect.value;
-
-            const finalFilteredSet = localCachedAgentsList.filter(agent => {
-                const name = (agent.display_name || agent.real_name || '').toLowerCase();
-                const bio = (agent.bio || '').toLowerCase();
-                const agentCampus = (agent.campus || 'ULI').toUpperCase();
-
-                const matchesSearch = name.includes(searchQuery) || bio.includes(searchQuery);
-                const matchesCampus = (chosenCampus === 'ALL') || (agentCampus === chosenCampus);
-
-                return matchesSearch && matchesCampus;
-            });
-
-            renderAgents(finalFilteredSet);
-        }
-
-        // --- MODAL LAYER LOGIC ---
+        // --- AGENT SHEET VIEWER METHODS ---
         function showAgent(agent) {
             const imgContainer = document.getElementById('modalImgContainer');
-            const displayName = agent.display_name || agent.real_name || 'Anonymous Agent';
+            const displayName = agent.display_name || agent.real_name;
             const initialLetter = displayName.charAt(0).toUpperCase();
             
             if (agent.image_url) {
@@ -657,7 +606,6 @@
             }
 
             document.getElementById('modalName').innerText = displayName;
-            document.getElementById('modalCampusBadge').innerText = `${agent.campus || 'ULI'} CAMPUS`;
             document.getElementById('modalBio').innerText = agent.bio || "No description provided.";
             
             if (agent.whatsapp_number) {
@@ -673,16 +621,24 @@
 
         function expandImage() {
             if (!currentActiveImgSrc) return; 
+            
             const lightbox = document.getElementById('imageLightbox');
-            document.getElementById('lightboxImg').src = currentActiveImgSrc;
+            const lightboxImg = document.getElementById('lightboxImg');
+            
+            lightboxImg.src = currentActiveImgSrc;
             lightbox.style.display = 'flex';
-            setTimeout(() => lightbox.classList.add('active'), 10);
+            
+            setTimeout(() => {
+                lightbox.classList.add('active');
+            }, 10);
         }
 
         function closeLightbox() {
             const lightbox = document.getElementById('imageLightbox');
             lightbox.classList.remove('active');
-            setTimeout(() => lightbox.style.display = 'none', 200);
+            setTimeout(() => {
+                lightbox.style.display = 'none';
+            }, 250);
         }
 
         function closeModal() {
@@ -695,12 +651,13 @@
         document.getElementById('closeModalBtn').addEventListener('click', closeModal);
 
         document.getElementById('agentModal').addEventListener('click', function(event) {
-            if (!document.getElementById('modalContent').contains(event.target)) {
+            const modalContent = document.getElementById('modalContent');
+            if (!modalContent.contains(event.target)) {
                 closeModal();
             }
         });
 
-        // Run Setup on page initialization
+        // Initialization
         setupNavbar();
         fetchCloudAgents();
     </script>
