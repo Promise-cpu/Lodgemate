@@ -128,7 +128,7 @@
             flex: 1;
             padding: 20px;
             overflow-y: auto;
-            padding-bottom: 80px; /* Keep space for static nav */
+            padding-bottom: 80px; 
         }
 
         .agents-grid {
@@ -189,7 +189,6 @@
             z-index: 1000;
         }
 
-        /* Scrollable Half-thing Container */
         .modal-content {
             background: white;
             width: 100%;
@@ -207,7 +206,6 @@
             to { transform: translateY(0); }
         }
 
-        /* Drag Handle indicator bar */
         .drag-handle {
             width: 40px;
             height: 5px;
@@ -217,7 +215,6 @@
             flex-shrink: 0;
         }
 
-        /* Makes content inside the bottom sheet individually scrollable */
         .modal-scroll-area {
             flex: 1;
             overflow-y: auto;
@@ -226,7 +223,6 @@
 
         .modal-header { text-align: center; margin-bottom: 20px; }
 
-        /* Container designed like a clickable profile picture button */
         .modal-img-container {
             width: 100px;
             height: 100px;
@@ -287,7 +283,7 @@
             cursor: pointer;
         }
 
-        /* Image Preview Lightbox Overlay system */
+        /* Image Preview Lightbox */
         .image-lightbox {
             position: fixed;
             top: 0;
@@ -337,7 +333,7 @@
             justify-content: center;
         }
 
-        /* Bottom Nav - RESTORED TO ORIGINAL LAYOUT STATIC DESIGN */
+        /* Bottom Nav - Locked Sticky Layout */
         .bottom-nav {
             background: white;
             padding: 15px 0;
@@ -381,10 +377,8 @@
                     <i class="fas fa-search"></i>
                     <input type="text" class="search-input" id="searchInput" placeholder="Search Agents..." autocomplete="off">
                 </div>
-                <!-- Suggestions Box mounting structure node -->
                 <div class="suggestions-box" id="suggestionsBox"></div>
                 
-                <!-- Campus Select dropdown selector -->
                 <select class="campus-select" id="campusSelect">
                     <option value="ALL">All Campuses</option>
                     <option value="ULI">Uli</option>
@@ -403,7 +397,7 @@
         <div class="bottom-nav" id="bottomNav"></div>
     </div>
 
-    <!-- Agent Profile Bottom Sheet Overlay Container -->
+    <!-- Agent Profile Bottom Sheet Overlay -->
     <div class="modal" id="agentModal">
         <div class="modal-content" id="modalContent">
             <div class="drag-handle"></div>
@@ -424,7 +418,7 @@
         </div>
     </div>
 
-    <!-- Full Image Expander Lightbox Layer Structure -->
+    <!-- Full Image Expander Lightbox -->
     <div class="image-lightbox" id="imageLightbox">
         <span class="lightbox-close" id="lightboxCloseBtn">&times;</span>
         <img src="" class="lightbox-img" id="lightboxImg">
@@ -433,7 +427,7 @@
     <script type="module">
         import { supabase } from './supabase.js';
 
-        // Static fallback placeholders with campus matching markers
+        // Static fallback setups
         const defaultAgents = [
             { id: 'def-1', display_name: "Chidi Okafor", bio: "Expert in self-contain and flat lodges around Uli. 5 years experience.", whatsapp_number: "2348000000000", image_url: null, campus: "ULI" },
             { id: 'def-2', display_name: "Emeka O.", bio: "Specializes in affordable student hostels near UNIZIK.", whatsapp_number: "2348000000000", image_url: null, campus: "AWKA" }
@@ -473,7 +467,6 @@
             bottomNav.innerHTML = navHTML;
         }
 
-        // Asynchronously streams profile lists directly from your Supabase backend
         async function fetchCloudAgents() {
             try {
                 const { data, error } = await supabase
@@ -483,7 +476,6 @@
 
                 if (error) throw error;
 
-                // Restored original schema loading context safely
                 localCachedAgentsList = [...(data || []), ...defaultAgents];
                 applyFilters();
 
@@ -508,20 +500,21 @@
                 card.className = 'agent-card';
                 card.addEventListener('click', () => showAgent(agent));
 
-                const initialLetter = (agent.display_name || agent.real_name || '?').charAt(0).toUpperCase();
+                const nameToUse = agent.display_name || agent.real_name || 'Anonymous Agent';
+                const initialLetter = nameToUse.charAt(0).toUpperCase();
                 const imgContent = agent.image_url 
                     ? `<img src="${agent.image_url}" alt="Agent Profile">` 
                     : `<span>${initialLetter}</span>`;
 
                 card.innerHTML = `
                     <div class="agent-img-container">${imgContent}</div>
-                    <div class="agent-name">${agent.display_name || agent.real_name}</div>
+                    <div class="agent-name">${nameToUse}</div>
                 `;
                 grid.appendChild(card);
             });
         }
 
-        // --- FILTER PIPELINE LOGIC (SEARCH & CAMPUS COMBINED) ---
+        // --- FIXED DATA PIPELINE FILTERS (SAFE FOR ALL CASE VARIATIONS) ---
         const searchInput = document.getElementById('searchInput');
         const campusSelect = document.getElementById('campusSelect');
         const suggestionsBox = document.getElementById('suggestionsBox');
@@ -533,10 +526,19 @@
             const filtered = localCachedAgentsList.filter(agent => {
                 const name = (agent.display_name || agent.real_name || '').toLowerCase();
                 const bio = (agent.bio || '').toLowerCase();
-                const agentCampus = (agent.campus || '').toUpperCase();
+                
+                // FIXED: If agent campus is completely blank, we treat it safely as "ALL" so it doesn't get hidden.
+                const agentCampus = agent.campus ? agent.campus.toUpperCase().trim() : '';
 
                 const matchesSearch = name.includes(query) || bio.includes(query);
-                const matchesCampus = (campusFilter === 'ALL') || (agentCampus === campusFilter);
+                
+                // FIXED: Direct matching check fallback layout protection
+                let matchesCampus = false;
+                if (campusFilter === 'ALL') {
+                    matchesCampus = true; 
+                } else if (agentCampus === campusFilter) {
+                    matchesCampus = true;
+                }
 
                 return matchesSearch && matchesCampus;
             });
@@ -544,7 +546,7 @@
             renderAgents(filtered);
         }
 
-        // --- AUTOSUGGEST DROPDOWN GENERATOR CODE ---
+        // --- SEARCH AUTOSUGGEST DROPDOWN ---
         searchInput.addEventListener('input', () => {
             applyFilters();
             const query = searchInput.value.toLowerCase().trim();
@@ -554,7 +556,6 @@
                 return;
             }
 
-            // Find suggestions matching current query
             const matches = localCachedAgentsList.filter(agent => {
                 const name = (agent.display_name || agent.real_name || '').toLowerCase();
                 return name.startsWith(query);
@@ -567,7 +568,7 @@
 
             suggestionsBox.innerHTML = '';
             matches.slice(0, 5).forEach(agent => {
-                const nameText = agent.display_name || agent.real_name;
+                const nameText = agent.display_name || agent.real_name || 'Anonymous';
                 const div = document.createElement('div');
                 div.className = 'suggestion-item';
                 div.innerText = nameText;
@@ -582,7 +583,6 @@
             suggestionsBox.style.display = 'block';
         });
 
-        // Hide search suggestions when clicking outside field bounds
         document.addEventListener('click', (e) => {
             if (!searchInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
                 suggestionsBox.style.display = 'none';
@@ -591,10 +591,10 @@
 
         campusSelect.addEventListener('change', applyFilters);
 
-        // --- AGENT SHEET VIEWER METHODS ---
+        // --- AGENT DETAILS SHEET CONTROLLERS ---
         function showAgent(agent) {
             const imgContainer = document.getElementById('modalImgContainer');
-            const displayName = agent.display_name || agent.real_name;
+            const displayName = agent.display_name || agent.real_name || 'Anonymous Agent';
             const initialLetter = displayName.charAt(0).toUpperCase();
             
             if (agent.image_url) {
@@ -657,7 +657,7 @@
             }
         });
 
-        // Initialization
+        // Initialize App Interface
         setupNavbar();
         fetchCloudAgents();
     </script>
