@@ -18,11 +18,12 @@
             background-color: #f1f5f9;
             display: flex;
             justify-content: center;
+            align-items: center;
             min-height: 100vh;
             overflow: hidden;
         }
 
-        /* Enforced Mobile Shell App layout view wrap */
+        /* Enforced Sandbox Viewport Wrapper Shell */
         .mobile-container {
             width: 100%;
             max-width: 420px;
@@ -32,17 +33,19 @@
             flex-direction: column;
             position: relative;
             box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+            overflow: hidden;
         }
 
         /* Combined Structural Header Container Box */
         .header {
             background: white;
-            padding: 16px 16px 12px 16px;
+            padding: 16px;
             display: flex;
             flex-direction: column;
             gap: 12px;
             border-bottom: 1px solid #e2e8f0;
             z-index: 100;
+            flex-shrink: 0;
         }
 
         .header-top-row {
@@ -119,12 +122,12 @@
             border-bottom: none;
         }
 
-        .suggestion-item:hover, .suggestion-item.active {
+        .suggestion-item:hover {
             background: #f1f5f9;
             color: #4f46e5;
         }
 
-        /* Custom Modern Campus Selector dropdown structural design styling */
+        /* Custom Campus Selector dropdown styling */
         .campus-select-container {
             position: relative;
         }
@@ -164,25 +167,10 @@
         /* Scrollable Core Feed Grid Content Layout Area */
         .content-area {
             flex: 1;
-            padding: 20px 16px;
+            padding: 16px;
             overflow-y: auto;
-            padding-bottom: 90px; /* Essential gap cushion to separate grid items from static bottom navbar layer */
-        }
-
-        .section-title {
-            font-size: 1rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 16px;
-            line-height: 1.4;
-        }
-
-        .section-title span {
-            display: block;
-            font-size: 0.8rem;
-            color: #64748b;
-            font-weight: 400;
-            margin-top: 2px;
+            /* Cushion height prevents cards from sliding under the static nav bar bounds */
+            padding-bottom: 80px; 
         }
 
         .agents-grid {
@@ -204,7 +192,6 @@
 
         .agent-card:active {
             transform: scale(0.97);
-            box-shadow: 0 1px 2px rgba(0,0,0,0.01);
         }
 
         .agent-img-container {
@@ -250,7 +237,7 @@
             font-weight: 500;
         }
 
-        /* Bottom Sheet Modal Backdrop System setup overrides */
+        /* Bottom Sheet Modal Backdrop System setup */
         .modal {
             position: fixed;
             top: 0;
@@ -358,7 +345,7 @@
             font-size: 0.9rem;
         }
 
-        /* Full Image Expander Lightbox Context Layer Overlay Setup */
+        /* Image Expander Lightbox Layer Structure */
         .image-lightbox {
             position: fixed;
             top: 0;
@@ -379,21 +366,20 @@
         .image-lightbox.active .lightbox-img { transform: scale(1); }
         .lightbox-close { position: absolute; top: 24px; right: 24px; color: white; font-size: 1.5rem; cursor: pointer; background: rgba(255,255,255,0.15); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
 
-        /* STATIC FIXED BOTTOM NAVIGATION BAR CONFIGURATIONS */
+        /* STATIC BOTTOM NAVIGATION BAR CONFIGURATIONS */
         .bottom-nav {
             position: absolute;
             bottom: 0;
             left: 0;
             width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px)) 0;
+            background: rgba(255, 255, 255, 0.98);
+            border-top: 1px solid #e2e8f0;
+            padding: 12px 0;
             display: flex;
             justify-content: space-around;
-            border-top: 1px solid #e2e8f0;
             z-index: 500;
-            box-shadow: 0 -4px 12px rgba(0,0,0,0.03);
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
+            flex-shrink: 0;
         }
 
         .nav-item {
@@ -407,7 +393,6 @@
             flex-direction: column;
             align-items: center;
             gap: 4px;
-            transition: color 0.2s;
         }
 
         .nav-item.active { color: #4f46e5; }
@@ -425,7 +410,7 @@
 <body>
 
     <div class="mobile-container">
-        <!-- Persistent Interactive Navigation Header Row -->
+        <!-- Interactive Header Area -->
         <div class="header">
             <div class="header-top-row">
                 <div class="search-wrapper">
@@ -433,11 +418,10 @@
                         <i class="fas fa-search"></i>
                         <input type="text" class="search-input" id="searchInput" placeholder="Search Agents..." autocomplete="off">
                     </div>
-                    <!-- Target Suggestions Box Container Mount -->
                     <div class="suggestions-box" id="suggestionsBox"></div>
                 </div>
                 
-                <!-- Campus Selector Filter dropdown component -->
+                <!-- Campus Selection Filter -->
                 <div class="campus-select-container">
                     <select class="campus-select" id="campusSelect">
                         <option value="ALL">All Campus</option>
@@ -449,22 +433,18 @@
             </div>
         </div>
 
-        <!-- Scrollable Feed View Node Structure -->
+        <!-- Dynamic Scrollable Main Grid Display Area -->
         <div class="content-area">
-            <h2 class="section-title">
-                Find Lodge Agents for your Campus Accommodation
-                <span>Verified student hosteling consultants</span>
-            </h2>
             <div class="agents-grid" id="agentsGrid">
                 <div class="loading-text"><i class="fas fa-circle-notch fa-spin"></i> Loading platform managers...</div>
             </div>
         </div>
 
-        <!-- ENFORCED STATIC POSITION BOTTOM NAVIGATION COMPONENT BAR -->
+        <!-- LOCKED BOTTOM VIEW NAVBAR HOOK -->
         <div class="bottom-nav" id="bottomNav"></div>
     </div>
 
-    <!-- Agent Profile Bottom Sheet Overlay Container -->
+    <!-- Agent Profile Bottom Sheet Overlay -->
     <div class="modal" id="agentModal">
         <div class="modal-content" id="modalContent">
             <div class="drag-handle"></div>
@@ -485,7 +465,7 @@
         </div>
     </div>
 
-    <!-- Full Image Expander Lightbox Layer Structure -->
+    <!-- Image Expander Lightbox Context Layer Overlay -->
     <div class="image-lightbox" id="imageLightbox">
         <span class="lightbox-close" id="lightboxCloseBtn">&times;</span>
         <img src="" class="lightbox-img" id="lightboxImg">
@@ -494,10 +474,10 @@
     <script type="module">
         import { supabase } from './supabase.js';
 
-        // Enhanced Fallback Datastores providing mapped locations
+        // Static fallback placeholders
         const defaultAgents = [
-            { id: 'def-1', display_name: "Chidi Okafor", bio: "Expert in self-contain and flat lodges around Uli. 5 years experience.", whatsapp_number: "2348000000000", image_url: null, campus: "ULI" },
-            { id: 'def-2', display_name: "Emeka O.", bio: "Specializes in affordable student hostels near UNIZIK.", whatsapp_number: "2348000000000", image_url: null, campus: "AWKA" }
+            { id: 'def-1', display_name: "Chidi Okafor", real_name: "Chidi Okafor", bio: "Expert in self-contain and flat lodges around Uli. 5 years experience.", whatsapp_number: "2348000000000", image_url: null, campus: "ULI" },
+            { id: 'def-2', display_name: "Emeka O.", real_name: "Emeka O.", bio: "Specializes in affordable student hostels near UNIZIK.", whatsapp_number: "2348000000000", image_url: null, campus: "AWKA" }
         ];
 
         let localCachedAgentsList = [];
@@ -540,7 +520,7 @@
 
         async function fetchCloudAgents() {
             try {
-                // Ensure campus column fallback selection is pulled if structural database allows it
+                // RESTORED: Fully queries all naming fields variations from database
                 const { data, error } = await supabase
                     .from('agents')
                     .select('id, display_name, real_name, bio, whatsapp_number, image_url, campus')
@@ -548,7 +528,6 @@
 
                 if (error) throw error;
 
-                // Map database entries to match uppercase standard structure tags safely
                 const structuredData = (data || []).map(a => ({
                     ...a,
                     campus: (a.campus || 'ULI').toUpperCase()
@@ -569,7 +548,7 @@
             grid.innerHTML = '';
             
             if (agentsArray.length === 0) {
-                grid.innerHTML = '<div class="loading-text">No matching agents found for this selection.</div>';
+                grid.innerHTML = '<div class="loading-text">No matching agents found.</div>';
                 return;
             }
 
@@ -578,38 +557,38 @@
                 card.className = 'agent-card';
                 card.addEventListener('click', () => showAgent(agent));
 
-                const displayName = agent.display_name || agent.real_name || 'Anonymous';
-                const initialLetter = displayName.charAt(0).toUpperCase();
+                // Safeguard lookup mapping across variants so records don't drop out
+                const finalName = agent.display_name || agent.real_name || 'Anonymous Agent';
+                const initialLetter = finalName.charAt(0).toUpperCase();
                 const imgContent = agent.image_url 
                     ? `<img src="${agent.image_url}" alt="Profile">` 
                     : `<span>${initialLetter}</span>`;
 
                 card.innerHTML = `
                     <div class="agent-img-container">${imgContent}</div>
-                    <div class="agent-name">${displayName}</div>
+                    <div class="agent-name">${finalName}</div>
                     <div class="agent-badge">${agent.campus || 'ULI'}</div>
                 `;
                 grid.appendChild(card);
             });
         }
 
-        // --- AUTOSUGGEST SUGGESTION ENGINE BLOCKS ---
+        // --- SUGGESTION dropdown menu engine ---
         const searchInput = document.getElementById('searchInput');
         const suggestionsBox = document.getElementById('suggestionsBox');
 
         searchInput.addEventListener('input', () => {
             const query = searchInput.value.toLowerCase().trim();
-            executeMasterFilterPipeline(); // Instantly update core grid matching strings
+            executeMasterFilterPipeline();
             
             if (!query) {
                 suggestionsBox.style.display = 'none';
                 return;
             }
 
-            // Extract display names filtered matching string parameters
             const matchedSuggestions = localCachedAgentsList.filter(agent => {
-                const name = (agent.display_name || agent.real_name || '').toLowerCase();
-                return name.startsWith(query);
+                const nameText = (agent.display_name || agent.real_name || '').toLowerCase();
+                return nameText.startsWith(query);
             });
 
             if (matchedSuggestions.length === 0) {
@@ -618,15 +597,14 @@
             }
 
             suggestionsBox.innerHTML = '';
-            // Render maximum of 5 suggestions for crisp visual fitment layout bounds
             matchedSuggestions.slice(0, 5).forEach(agent => {
-                const nameText = agent.display_name || agent.real_name;
+                const visibleName = agent.display_name || agent.real_name;
                 const item = document.createElement('div');
                 item.className = 'suggestion-item';
-                item.innerText = nameText;
+                item.innerText = visibleName;
                 
                 item.addEventListener('click', () => {
-                    searchInput.value = nameText;
+                    searchInput.value = visibleName;
                     suggestionsBox.style.display = 'none';
                     executeMasterFilterPipeline();
                 });
@@ -636,7 +614,6 @@
             suggestionsBox.style.display = 'block';
         });
 
-        // Close suggestions dropdown when clicking outside
         document.addEventListener('click', (e) => {
             if (!searchInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
                 suggestionsBox.style.display = 'none';
@@ -654,7 +631,7 @@
             const finalFilteredSet = localCachedAgentsList.filter(agent => {
                 const name = (agent.display_name || agent.real_name || '').toLowerCase();
                 const bio = (agent.bio || '').toLowerCase();
-                const agentCampus = agent.campus || 'ULI';
+                const agentCampus = (agent.campus || 'ULI').toUpperCase();
 
                 const matchesSearch = name.includes(searchQuery) || bio.includes(searchQuery);
                 const matchesCampus = (chosenCampus === 'ALL') || (agentCampus === chosenCampus);
@@ -665,10 +642,10 @@
             renderAgents(finalFilteredSet);
         }
 
-        // --- MODAL LAYER INTERACTION HANDLERS ---
+        // --- MODAL LAYER LOGIC ---
         function showAgent(agent) {
             const imgContainer = document.getElementById('modalImgContainer');
-            const displayName = agent.display_name || agent.real_name;
+            const displayName = agent.display_name || agent.real_name || 'Anonymous Agent';
             const initialLetter = displayName.charAt(0).toUpperCase();
             
             if (agent.image_url) {
@@ -681,7 +658,7 @@
 
             document.getElementById('modalName').innerText = displayName;
             document.getElementById('modalCampusBadge').innerText = `${agent.campus || 'ULI'} CAMPUS`;
-            document.getElementById('modalBio').innerText = agent.bio || "No custom profile descriptions provided.";
+            document.getElementById('modalBio').innerText = agent.bio || "No description provided.";
             
             if (agent.whatsapp_number) {
                 const cleanPhone = agent.whatsapp_number.replace(/\D/g, '');
@@ -723,7 +700,7 @@
             }
         });
 
-        // Initialize App Interface
+        // Run Setup on page initialization
         setupNavbar();
         fetchCloudAgents();
     </script>
