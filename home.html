@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lodgemate - Find Agents</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 420px;
+            height: 100vh;
+            background-color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .search-container {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 10px 10px 35px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            background: #f1f5f9;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        /* Agent Grid */
+        .content-area {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+
+        .agents-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .agent-card {
+            background: white;
+            border-radius: 20px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .agent-img-container {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #4f46e5;
+            margin: 0 auto 10px;
+            overflow: hidden;
+            border: 3px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .agent-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .agent-name {
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        /* Bottom Sheet Modal Backdrop */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 1000;
+        }
+
+        /* Scrollable Half-thing Container */
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            height: 55vh;
+            border-radius: 30px 30px 0 0;
+            padding: 15px 20px 30px 20px;
+            display: flex;
+            flex-direction: column;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        /* Drag Handle indicator bar */
+        .drag-handle {
+            width: 40px;
+            height: 5px;
+            background: #cbd5e1;
+            border-radius: 10px;
+            margin: 0 auto 20px auto;
+            flex-shrink: 0;
+        }
+
+        /* Makes content inside the bottom sheet individually scrollable */
+        .modal-scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .modal-header { text-align: center; margin-bottom: 20px; }
+
+        /* Container designed like a clickable profile picture button */
+        .modal-img-container {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            border: 4px solid #f1f5f9;
+            background: #4f46e5;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            cursor: zoom-in;
+            transition: transform 0.2s;
+        }
+
+        .modal-img-container:active {
+            transform: scale(0.95);
+        }
+
+        .modal-img-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        .modal-desc {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #475569;
+        }
+
+        .contact-btn {
+            width: 100%;
+            padding: 14px;
+            background: #25D366;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .close-btn {
+            width: 100%;
+            padding: 12px;
+            background: #e2e8f0;
+            color: #475569;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        /* Image Preview Lightbox Overlay system */
+        .image-lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .image-lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            transform: scale(0.9);
+            transition: transform 0.25s ease;
+        }
+
+        .image-lightbox.active .lightbox-img {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            background: rgba(255,255,255,0.2);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            background: white;
+            padding: 15px 0;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: #94a3b8;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 500;
+            flex: 1; 
+        }
+
+        .nav-item.active { color: #4f46e5; }
+        .nav-item i { display: block; font-size: 1.4rem; margin-bottom: 4px; }
+        
+        .loading-text {
+            grid-column: span 2;
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <div class="header">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search Agents...">
+            </div>
+        </div>
+
+        <div class="content-area">
+            <h2 class="section-title">Verified Agents</h2>
+            <div class="agents-grid" id="agentsGrid">
+                <div class="loading-text">Loading verified agents...</div>
+            </div>
+        </div>
+
+        <div class="bottom-nav" id="bottomNav"></div>
+    </div>
+
+    <!-- Agent Profile Bottom Sheet Overlay Container -->
+    <div class="modal" id="agentModal">
+        <div class="modal-content" id="modalContent">
+            <div class="drag-handle"></div>
+            
+            <div class="modal-scroll-area">
+                <div class="modal-header">
+                    <div class="modal-img-container" id="modalImgContainer"></div>
+                    <h2 id="modalName">Agent Name</h2>
+                </div>
+                <div class="modal-desc">
+                    <p id="modalBio">Description goes here...</p>
+                </div>
+                <a href="#" class="contact-btn" id="whatsappBtn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Contact Agent
+                </a>
+                <button class="close-btn" id="closeModalBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full Image Expander Lightbox Layer Structure -->
+    <div class="image-lightbox" id="imageLightbox">
+        <span class="lightbox-close" id="lightboxCloseBtn">&times;</span>
+        <img src="" class="lightbox-img" id="lightboxImg">
+    </div>
+
+    <script type="module">
+        import { supabase } from './supabase.js';
+
+        // Static fallback placeholders
+        const defaultAgents = [
+            { id: 'def-1', display_name: "Chidi Okafor", bio: "Expert in self-contain and flat lodges around Uli. 5 years experience.", whatsapp_number: "2348000000000", image_url: null },
+            { id: 'def-2', display_name: "Emeka O.", bio: "Specializes in affordable student hostels near UNIZIK.", whatsapp_number: "2348000000000", image_url: null }
+        ];
+
+        // Global dataset arrays to manage client search cache filters
+        let localCachedAgentsList = [];
+        let currentActiveImgSrc = "";
+
+        function setupNavbar() {
+            const bottomNav = document.getElementById('bottomNav');
+            const userIsSignedIn = localStorage.getItem('isLoggedIn') === 'true';
+            let navHTML = '';
+
+            if (!userIsSignedIn) {
+                navHTML += `
+                    <a href="sign.html" class="nav-item">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Become an Agent</span>
+                    </a>
+                    <a href="updates.html" class="nav-item">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Updates</span>
+                    </a>
+                `;
+            } else {
+                navHTML += `
+                    <a href="updates.html" class="nav-item">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Updates</span>
+                    </a>
+                    <a href="profile.html" class="nav-item">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Profile</span>
+                    </a>
+                `;
+            }
+            bottomNav.innerHTML = navHTML;
+        }
+
+        // Asynchronously streams profile lists directly from your Supabase backend
+        async function fetchCloudAgents() {
+            try {
+                const { data, error } = await supabase
+                    .from('agents')
+                    .select('id, display_name, real_name, bio, whatsapp_number, image_url')
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                // Merge online results with default records
+                localCachedAgentsList = [...(data || []), ...defaultAgents];
+                renderAgents(localCachedAgentsList);
+
+            } catch (error) {
+                console.error("Error connecting to database:", error);
+                // Fall back gracefully to local defaults if offline or table hasn't loaded
+                localCachedAgentsList = [...defaultAgents];
+                renderAgents(localCachedAgentsList);
+            }
+        }
+
+        function renderAgents(agentsArray) {
+            const grid = document.getElementById('agentsGrid');
+            grid.innerHTML = '';
+            
+            if (agentsArray.length === 0) {
+                grid.innerHTML = '<div class="loading-text">No matching agents found.</div>';
+                return;
+            }
+
+            agentsArray.forEach(agent => {
+                const card = document.createElement('div');
+                card.className = 'agent-card';
+                card.addEventListener('click', () => showAgent(agent));
+
+                const initialLetter = (agent.display_name || agent.real_name || '?').charAt(0).toUpperCase();
+                const imgContent = agent.image_url 
+                    ? `<img src="${agent.image_url}" alt="Agent Profile">` 
+                    : `<span>${initialLetter}</span>`;
+
+                card.innerHTML = `
+                    <div class="agent-img-container">${imgContent}</div>
+                    <div class="agent-name">${agent.display_name || agent.real_name}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function showAgent(agent) {
+            const imgContainer = document.getElementById('modalImgContainer');
+            const displayName = agent.display_name || agent.real_name;
+            const initialLetter = displayName.charAt(0).toUpperCase();
+            
+            if (agent.image_url) {
+                imgContainer.innerHTML = `<img src="${agent.image_url}">`;
+                currentActiveImgSrc = agent.image_url; 
+            } else {
+                imgContainer.innerHTML = `<span>${initialLetter}</span>`;
+                currentActiveImgSrc = ""; 
+            }
+
+            document.getElementById('modalName').innerText = displayName;
+            document.getElementById('modalBio').innerText = agent.bio || "No description provided.";
+            
+            if (agent.whatsapp_number) {
+                const cleanPhone = agent.whatsapp_number.replace(/\D/g, '');
+                document.getElementById('whatsappBtn').href = `https://wa.me/${cleanPhone}`;
+            } else {
+                document.getElementById('whatsappBtn').href = "#";
+            }
+            
+            document.getElementById('agentModal').style.display = 'flex';
+            document.querySelector('.modal-scroll-area').scrollTop = 0;
+        }
+
+        function expandImage() {
+            if (!currentActiveImgSrc) return; 
+            
+            const lightbox = document.getElementById('imageLightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            
+            lightboxImg.src = currentActiveImgSrc;
+            lightbox.style.display = 'flex';
+            
+            setTimeout(() => {
+                lightbox.classList.add('active');
+            }, 10);
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('imageLightbox');
+            lightbox.classList.remove('active');
+            setTimeout(() => {
+                lightbox.style.display = 'none';
+            }, 250);
+        }
+
+        function closeModal() {
+            document.getElementById('agentModal').style.display = 'none';
+        }
+
+        // Live engine processing matching inputs against names or text bios
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            const filtered = localCachedAgentsList.filter(agent => {
+                const name = (agent.display_name || agent.real_name || '').toLowerCase();
+                const bio = (agent.bio || '').toLowerCase();
+                return name.includes(query) || bio.includes(query);
+            });
+            renderAgents(filtered);
+        });
+
+        // Event Listeners for UI interaction elements
+        document.getElementById('modalImgContainer').addEventListener('click', expandImage);
+        document.getElementById('imageLightbox').addEventListener('click', closeLightbox);
+        document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
+        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+
+        document.getElementById('agentModal').addEventListener('click', function(event) {
+            const modalContent = document.getElementById('modalContent');
+            if (!modalContent.contains(event.target)) {
+                closeModal();
+            }
+        });
+
+        // Initialization
+        setupNavbar();
+        fetchCloudAgents();
+    </script>
+</body>
+</html>
