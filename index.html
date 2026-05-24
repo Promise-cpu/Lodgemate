@@ -5,328 +5,67 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Welcome - Lodgemate</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2 family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { height: 100vh; display: flex; justify-content: center; align-items: center; background-color: #0f172a; color: white; padding: 20px; overflow: hidden; }
+        .app-shell { width: 100%; max-width: 420px; height: 100%; display: flex; justify-content: center; align-items: center; position: relative; }
+        
+        .view-frame { width: 100%; transition: all 0.4s ease; }
+        .hidden { display: none !important; }
 
-        body {
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            /* Student/Academic structural background motif mesh */
-            background-color: #0f172a;
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.15) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
-                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
-            overflow: hidden;
-            color: white;
-            padding: 20px;
-        }
+        .welcome-card { background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 28px; padding: 32px 24px; backdrop-filter: blur(16px); }
+        .welcome-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .welcome-subtitle { color: #94a3b8; font-size: 0.9rem; margin-bottom: 2rem; }
+        
+        .form-group { margin-bottom: 1.5rem; }
+        .form-label { display: block; color: #cbd5e1; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .form-select { width: 100%; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); padding: 14px; border-radius: 14px; color: white; font-size: 0.95rem; outline: none; }
+        .btn-start { width: 100%; background: linear-gradient(135deg, #4f46e5, #3b82f6); border: none; padding: 15px; border-radius: 14px; color: white; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; }
+        .btn-start:hover { opacity: 0.9; }
 
-        /* Mobile Framing View Wrapper constraint */
-        .app-shell {
-            width: 100%;
-            max-width: 420px;
-            height: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-        }
-
-        /* Floating workspace glow design blobs */
-        .glow {
-            position: absolute;
-            width: 250px;
-            height: 250px;
-            border-radius: 50%;
-            background: rgba(99, 102, 241, 0.2);
-            filter: blur(60px);
-            animation: float 6s ease-in-out infinite;
-            z-index: 1;
-        }
-
-        .glow-2 {
-            bottom: -5px;
-            right: -20px;
-            background: rgba(37, 99, 235, 0.15);
-            animation-delay: 2s;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) scale(1); }
-            50% { transform: translateY(-15px) scale(1.05); }
-        }
-
-        /* SCREEN SYSTEM MANAGEMENT: Standard Hidden state handling */
-        .screen {
-            position: absolute;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            z-index: 10;
-            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .screen.hidden {
-            opacity: 0;
-            transform: translateY(-20px);
-            pointer-events: none;
-        }
-
-        /* STAGE 1: SPLASH ANIMS */
-        .ring {
-            position: absolute;
-            width: 170px;
-            height: 170px;
-            border: 2px solid rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            animation: pulse 2.5s infinite;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(0.95); opacity: 1; }
-            100% { transform: scale(1.4); opacity: 0; }
-        }
-
-        .house-icon-wrapper {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 24px;
-            border-radius: 32px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-            animation: bounce 3s infinite ease-in-out;
-        }
-
-        .house {
-            width: 70px;
-            height: 70px;
-            fill: #6366f1;
-            filter: drop-shadow(0 0 15px rgba(99, 102, 241, 0.6));
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
-        }
-
-        .splash-text {
-            margin-top: 24px;
-            font-size: 0.85rem;
-            letter-spacing: 6px;
-            font-weight: 600;
-            text-transform: uppercase;
-            color: #94a3b8;
-            animation: pulseText 2s infinite;
-        }
-
-        @keyframes pulseText {
-            0%, 100% { opacity: 0.5; }
-            50% { opacity: 1; }
-        }
-
-        /* STAGE 2: ACTION WELCOME CARD RENDER OVERRIDES */
-        #welcomeScreen {
-            transform: translateY(20px);
-        }
-
-        #welcomeScreen.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .welcome-card {
-            background: rgba(30, 41, 59, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 28px;
-            padding: 32px 24px;
-            width: 100%;
-            backdrop-filter: blur(16px);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-        }
-
-        .student-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(99, 102, 241, 0.15);
-            color: #a5b4fc;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            border: 1px solid rgba(99, 102, 241, 0.25);
-            margin-bottom: 16px;
-        }
-
-        h1 {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: white;
-            line-height: 1.3;
-            margin-bottom: 10px;
-        }
-
-        h1 span {
-            color: #6366f1;
-        }
-
-        .tagline {
-            color: #94a3b8;
-            font-size: 0.92rem;
-            line-height: 1.5;
-            margin-bottom: 28px;
-        }
-
-        .input-group {
-            width: 100%;
-            position: relative;
-            margin-bottom: 20px;
-        }
-
-        .input-group i {
-            position: absolute;
-            left: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #64748b;
-            font-size: 1rem;
-        }
-
-        .name-input {
-            width: 100%;
-            padding: 14px 16px 14px 44px;
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 14px;
-            color: white;
-            font-size: 0.95rem;
-            outline: none;
-            transition: all 0.2s;
-        }
-
-        .name-input:focus {
-            border-color: #6366f1;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
-            background: rgba(15, 23, 42, 0.8);
-        }
-
-        .btn-start {
-            width: 100%;
-            padding: 15px;
-            background: linear-gradient(135deg, #6366f1, #4f46e5);
-            color: white;
-            border: none;
-            border-radius: 14px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.4);
-            transition: all 0.2s;
-        }
-
-        .btn-start:active {
-            transform: scale(0.98);
-            box-shadow: 0 5px 10px -3px rgba(79, 70, 229, 0.4);
-        }
+        .brand-icon-box { width: 76px; height: 76px; background: linear-gradient(135deg, #4f46e5, #3b82f6); border-radius: 22px; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.5rem; }
     </style>
 </head>
 <body>
-
     <div class="app-shell">
-        <!-- Floating Ambience Components -->
-        <div class="glow"></div>
-        <div class="glow glow-2"></div>
-
-        <!-- STAGE 1: Splash Screening Node Layout -->
-        <div class="screen" id="splashScreen">
-            <div class="ring"></div>
-            <div class="house-icon-wrapper">
-                <svg class="house" viewBox="0 0 24 24">
-                    <path d="M12 3l9 8h-3v10h-5v-6H11v6H6V11H3l9-8z"/>
-                </svg>
-            </div>
-            <div class="splash-text">Lodgemate</div>
+        <div class="view-frame" id="splashScreen">
+            <div class="brand-icon-box"><i class="fas fa-home-alt"></i></div>
+            <h1 style="text-align: center;">Lodgemate</h1>
         </div>
 
-        <!-- STAGE 2: Onboarding Interactive Layout Component Node -->
-        <div class="screen hidden" id="welcomeScreen">
+        <div class="view-frame hidden" id="roleScreen">
             <div class="welcome-card">
-                <div class="student-badge">
-                    <i class="fas fa-graduation-cap"></i> Built For Undergraduates
-                </div>
-                
-                <h1>Your Campus <br><span>Lodge Search</span> Ends Here</h1>
-                <p class="tagline">Skip the stressful house hunting. Connect directly with verified student agents instantly.</p>
-                
-                <div class="input-group">
-                    <i class="fas fa-user-graduate"></i>
-                    <input type="text" class="name-input" id="userNameInput" placeholder="Enter your first name..." autocomplete="off">
-                </div>
+                <h2 class="welcome-title">Welcome to Lodgemate</h2>
+                <p class="welcome-subtitle">How would you like to start?</p>
+                <button class="btn-start" id="findLodgeBtn" style="margin-bottom: 15px;"><i class="fas fa-search"></i> Looking for a lodge?</button>
+                <button class="btn-start" id="becomeAgentBtn" style="background: transparent; border: 1px solid #4f46e5;"><i class="fas fa-user-tie"></i> Become an agent</button>
+            </div>
+        </div>
 
-                <button class="btn-start" id="startBtn">
-                    Unlock Campus Lodging <i class="fas fa-arrow-right"></i>
-                </button>
+        <div class="view-frame hidden" id="uniScreen">
+            <div class="welcome-card">
+                <h2 class="welcome-title">Select your campus</h2>
+                <div class="form-group">
+                    <label class="form-label">University</label>
+                    <select id="universitySelect" class="form-select">
+                        <option value="" disabled selected>Select your University</option>
+                        <option value="UNN">University of Nigeria, Nsukka</option>
+                        <option value="UNIZIK">Nnamdi Azikiwe University</option>
+                        <option value="COOU">Chukwuemeka Odumegwu Ojukwu University</option>
+                        <option value="FUTO">Federal University of Technology, Owerri</option>
+                        <option value="IMSU">Imo State University</option>
+                        <option value="UNILAG">University of Lagos</option>
+                        <option value="UI">University of Ibadan</option>
+                        <option value="OAU">Obafemi Awolowo University</option>
+                        <option value="UNIBEN">University of Benin</option>
+                        <option value="UNIELIZADE">Elizade University</option>
+                    </select>
+                </div>
+                <button class="btn-start" id="finishBtn">Unlock Campus Lodging</button>
             </div>
         </div>
     </div>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const splashScreen = document.getElementById('splashScreen');
-            const welcomeScreen = document.getElementById('welcomeScreen');
-            const startBtn = document.getElementById('startBtn');
-            const userNameInput = document.getElementById('userNameInput');
-
-            // Automatically switch from splash intro view to onboarding deck card
-            setTimeout(() => {
-                splashScreen.classList.add('hidden');
-                
-                // Mount onboarding display variables seamlessly
-                welcomeScreen.classList.remove('hidden');
-                setTimeout(() => {
-                    welcomeScreen.classList.add('visible');
-                }, 50);
-            }, 2500);
-
-            // Forward routing verification flow click listener
-            startBtn.addEventListener('click', () => {
-                const enteredName = userNameInput.value.trim();
-                
-                // Safely backup and bind nickname values if empty
-                const activeSessionName = enteredName ? enteredName : "Student";
-                
-                // Cache data payload locally to personal context arrays
-                localStorage.setItem('student_first_name', activeSessionName);
-                
-                // Smooth route out directly to primary system dashboard asset maps
-                window.location.href = "home.html";
-            });
-
-            // Enter key utility listener binding shortcut
-            userNameInput.addEventListener('keyup', (event) => {
-                if (event.key === 'Enter') {
-                    startBtn.click();
-                }
-            });
-        });
-    </script>
+    <script type="module" src="JS/index.js"></script>
 </body>
 </html>

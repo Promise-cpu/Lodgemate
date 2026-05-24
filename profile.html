@@ -62,112 +62,219 @@
             font-weight: 600;
             cursor: pointer;
             padding: 8px 16px;
-            border-radius: 10px;
+            border-radius: 8px;
         }
-
+        
+        .save-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
         .content-area {
             flex: 1;
-            padding: 30px 20px;
+            padding: 24px 20px;
             overflow-y: auto;
+            padding-bottom: 40px;
         }
-
-        .section-header { margin-bottom: 25px; }
-        .section-header h2 { font-size: 1.25rem; color: #0f172a; font-weight: 700; }
-        .section-header p { color: #64748b; font-size: 0.9rem; margin-top: 4px; }
+        
+        .section-header {
+            margin-bottom: 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .avatar-container {
+            position: relative;
+            margin-bottom: 16px;
+        }
+        
+        .avatar-frame {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.1);
+            border: 3px solid white;
+            overflow: hidden;
+        }
+        
+        .avatar-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .avatar-frame i {
+            font-size: 3rem;
+            color: #a5b4fc;
+        }
+        
+        .camera-overlay {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #4f46e5;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+            cursor: pointer;
+        }
+        
+        .camera-overlay i {
+            font-size: 0.7rem;
+            color: white;
+        }
+        
+        .section-header h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+        
+        .section-header p {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
         
         .form-section {
             background: white;
-            padding: 24px;
-            border-radius: 24px;
+            border-radius: 20px;
+            padding: 20px;
             border: 1px solid #e2e8f0;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
-
-        .form-group { margin-bottom: 20px; position: relative; }
-        .form-group:last-child { margin-bottom: 0; }
-
+        
+        .form-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+        
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+        
+        .form-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        
         .form-label {
-            display: block;
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: #64748b;
-            margin-bottom: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #475569;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.03em;
+        }
+        
+        .edit-toggle-btn {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #4f46e5;
+            background: #eef2ff;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .edit-toggle-btn.cancel {
+            background-color: #fee2e2;
+            color: #ef4444;
         }
         
         .form-input {
             width: 100%;
-            padding: 14px;
-            background-color: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            font-size: 1rem;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.92rem;
             color: #1e293b;
-            transition: all 0.2s;
-        }
-
-        /* Read Only Style */
-        .form-input:disabled {
-            background-color: #f1f5f9;
-            color: #94a3b8;
-            cursor: not-allowed;
-            border: 1px dashed #cbd5e1;
+            outline: none;
+            background: white;
         }
         
-        .form-input:focus:not(:disabled) {
-            outline: none;
-            background-color: white;
-            border-color: #4f46e5;
+        .form-input:disabled {
+            background-color: #f8fafc;
+            color: #64748b;
+            border-color: #e2e8f0;
         }
-
-        /* Password Edit Button */
-        .edit-password-btn {
+        
+        .password-wrapper {
+            position: relative;
+        }
+        
+        .password-wrapper input {
+            padding-right: 40px;
+        }
+        
+        .toggle-password {
             position: absolute;
             right: 12px;
-            top: 35px;
-            background: #eef2ff;
-            color: #4f46e5;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 0.75rem;
-            font-weight: 700;
+            top: 50%;
+            transform: translateY(-50%);
             cursor: pointer;
+            color: #94a3b8;
+            font-size: 1rem;
         }
-
-        .action-list { display: flex; flex-direction: column; gap: 12px; }
-
-        .btn-secondary {
-            width: 100%;
-            padding: 16px;
-            background: white;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            text-decoration: none;
-            color: #1e293b;
-            font-weight: 600;
-            transition: 0.2s;
+        
+        .toggle-password:hover {
+            color: #4f46e5;
         }
-
-        .btn-secondary:active { transform: scale(0.98); }
-        .btn-secondary i.icon-left { margin-right: 12px; color: #4f46e5; }
-        .btn-logout { color: #ef4444; border-color: #fee2e2; margin-top: 10px; cursor: pointer; }
-
-        .toast {
+        
+        .toast-notification {
             position: fixed;
-            bottom: 40px;
+            bottom: 30px;
             left: 50%;
             transform: translateX(-50%);
             background: #1e293b;
             color: white;
-            padding: 12px 24px;
-            border-radius: 12px;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
             display: none;
             z-index: 100;
+            max-width: 80%;
+            text-align: center;
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+            margin-right: 8px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .pending-changes-badge {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #ef4444;
+            border-radius: 50%;
+            width: 12px;
+            height: 12px;
+            border: 2px solid white;
         }
     </style>
 </head>
@@ -183,118 +290,52 @@
         
         <div class="content-area">
             <div class="section-header">
+                <div class="avatar-container" id="avatarContainer">
+                    <div class="avatar-frame" id="avatarFrame">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="camera-overlay" id="cameraOverlay">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                </div>
                 <h2>Account Details</h2>
                 <p>Manage your login and personal info</p>
             </div>
             
             <div class="form-section">
                 <div class="form-group">
-                    <label class="form-label">Username</label>
-                    <input type="text" id="username" class="form-input" value="johndoe">
+                    <div class="form-label-row">
+                        <label class="form-label">Email Address</label>
+                    </div>
+                    <input type="email" id="emailInput" class="form-input" disabled>
                 </div>
                 
                 <div class="form-group">
-                    <label class="form-label">Email Address (Permanent)</label>
-                    <input type="email" id="email" class="form-input" value="john@university.edu" disabled>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Password</label>
-                    <input type="password" id="password" class="form-input" value="••••••••" disabled>
-                    <button type="button" class="edit-password-btn" id="editPassBtn">Edit</button>
-                </div>
-            </div>
-
-            <div class="action-list">
-                <a href="agent.html" class="btn-secondary">
-                    <span><i class="fas fa-house-user icon-left"></i> Become an Agent</span>
-                    <i class="fas fa-chevron-right" style="font-size: 12px; color: #cbd5e1;"></i>
-                </a>
-
-                <div id="logoutBtn" class="btn-secondary btn-logout">
-                    <span><i class="fas fa-sign-out-alt icon-left"></i> Logout</span>
+                    <div class="form-label-row">
+                        <label class="form-label">Update Security Password</label>
+                        <button class="edit-toggle-btn" id="editBtn">Edit</button>
+                    </div>
+                    
+                    <div id="passwordFields" style="display: none;">
+                        <div class="password-wrapper" style="margin-bottom: 12px;">
+                            <input type="password" id="oldPasswordInput" class="form-input" placeholder="Current Password">
+                            <i class="fas fa-eye toggle-password" data-target="oldPasswordInput"></i>
+                        </div>
+                        <div class="password-wrapper">
+                            <input type="password" id="newPasswordInput" class="form-input" placeholder="New Password (min. 6 characters)">
+                            <i class="fas fa-eye toggle-password" data-target="newPasswordInput"></i>
+                        </div>
+                    </div>
+                    
+                    <input type="password" id="passInput" class="form-input" placeholder="••••••••" disabled style="display: none;">
                 </div>
             </div>
         </div>
 
-        <div class="toast" id="toast">Changes saved!</div>
+        <div class="toast-notification" id="toast">Changes successfully synchronized</div>
     </div>
-
-    <script type="module">
-    // Import the pre-configured supabase instance
-    import { supabase } from './supabase.js';
-
-        const editBtn = document.getElementById('editPassBtn');
-        const passInput = document.getElementById('password');
-        const usernameInput = document.getElementById('username');
-        const emailInput = document.getElementById('email');
-        const saveBtn = document.getElementById('saveBtn');
-        const logoutBtn = document.getElementById('logoutBtn');
-        const toast = document.getElementById('toast');
-
-        // Load data from localStorage on initialization
-        let savedUser = JSON.parse(localStorage.getItem('lodgemate_user')) || {
-            username: "johndoe",
-            email: "john@university.edu",
-            password: "password123"
-        };
-
-        // Populate initial UI input data values
-        usernameInput.value = savedUser.username;
-        emailInput.value = savedUser.email;
-        passInput.value = savedUser.password || "password123";
-
-        // Toggle Password Edit Mode
-        editBtn.addEventListener('click', () => {
-            if (passInput.disabled) {
-                passInput.disabled = false;
-                passInput.focus();
-                editBtn.innerText = 'Save';
-                editBtn.style.background = '#4f46e5';
-                editBtn.style.color = '#fff';
-            } else {
-                saveUserData();
-                lockPassword();
-                showToast("Password updated!");
-            }
-        });
-
-        function lockPassword() {
-            passInput.disabled = true;
-            editBtn.innerText = 'Edit';
-            editBtn.style.background = '#eef2ff';
-            editBtn.style.color = '#4f46e5';
-        }
-
-        function showToast(msg) {
-            toast.innerText = msg;
-            toast.style.display = 'block';
-            setTimeout(() => { toast.style.display = 'none'; }, 2000);
-        }
-
-        // Save username modifications and structural variables
-        function saveUserData() {
-            savedUser.username = usernameInput.value.trim();
-            savedUser.password = passInput.value;
-            localStorage.setItem('lodgemate_user', JSON.stringify(savedUser));
-        }
-
-        saveBtn.addEventListener('click', () => {
-            saveUserData();
-            lockPassword();
-            showToast("Profile updated!");
-        });
-
-        // FIXED: True session logout implementation
-        logoutBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            
-            // Explicitly flip login tracking flags to clear state
-            localStorage.setItem('isLoggedIn', 'false');
-            
-            // Redirect the user out to signin UI loop
-            window.location.href = 'sign-in.html';
-        });
-    </script>
+    
+    <script type="module" src="JS/auth-guard.js"></script>
+    <script type="module" src="JS/profile.js"></script>
 </body>
 </html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - LodgeMate Verification</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 420px;
+            height: 100vh;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .header {
+            background: white;
+            padding: 1rem;
+            border-bottom: 0.0625rem solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            color: #1e293b;
+        }
+
+        .header-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e293b;
+            flex: 1;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .payment-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 0.0625rem solid #e2e8f0;
+            box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.05);
+            margin-bottom: 1rem;
+        }
+
+        .payment-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-header i {
+            font-size: 3rem;
+            color: #10b981;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+        }
+
+        .payment-header p {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .amount-box {
+            background: #f8fafc;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            border: 0.0625rem solid #e2e8f0;
+        }
+
+        .amount-label {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+
+        .amount-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .user-info {
+            background: #f0fdf4;
+            border-radius: 0.75rem;
+            padding: 0.75rem;
+            margin-bottom: 1.5rem;
+            border: 0.0625rem solid #dcfce7;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .user-info i {
+            color: #10b981;
+            font-size: 1rem;
+        }
+
+        .user-info span {
+            font-size: 0.75rem;
+            color: #166534;
+            flex: 1;
+        }
+
+        .payment-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+            margin-bottom: 1rem;
+        }
+
+        .payment-btn:hover {
+            background: #059669;
+        }
+
+        .payment-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .cancel-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: white;
+            color: #64748b;
+            border: 0.0625rem solid #e2e8f0;
+            border-radius: 0.75rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cancel-btn:hover {
+            background: #f8fafc;
+        }
+
+        .security-note {
+            text-align: center;
+            font-size: 0.65rem;
+            color: #94a3b8;
+            margin-top: 1rem;
+        }
+
+        .bottom-nav {
+            border-top: 0.0625rem solid #e2e8f0;
+            background: white;
+            padding: 0.625rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: #94a3b8;
+            text-align: center;
+            font-size: 0.7rem;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 0.2rem;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="header">
+            <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></button>
+            <div class="header-title">Complete Payment</div>
+            <div style="width: 2rem;"></div>
+        </div>
+
+        <div class="content-area">
+            <div class="payment-card">
+                <div class="payment-header">
+                    <i class="fas fa-shield-alt"></i>
+                    <h2>Agent Verification Fee</h2>
+                    <p>One-time payment for verified badge</p>
+                </div>
+
+                <div class="amount-box">
+                    <div class="amount-label">Total Amount</div>
+                    <div class="amount-value" id="displayAmount">NGN 0.00</div>
+                </div>
+
+                <div class="user-info">
+                    <i class="fas fa-user-check"></i>
+                    <span id="displayEmail">Loading account...</span>
+                </div>
+
+                <button class="payment-btn" id="payButton" disabled>
+                    <i class="fas fa-lock"></i> Initializing...
+                </button>
+
+                <button class="cancel-btn" id="cancelButton">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+
+                <div class="security-note">
+                    <i class="fas fa-lock"></i> Secure payment powered by Paystack
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="home.html" class="nav-item"><i class="fas fa-home"></i><br>Home</a>
+            <a href="updates.html" class="nav-item"><i class="fas fa-bell"></i><br>Updates</a>
+            <a href="chat-catalogue.html" class="nav-item"><i class="fas fa-comment-dots"></i><br>Chat</a>
+            <a href="account.html" class="nav-item"><i class="fas fa-user-circle"></i><br>Account</a>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            window.location.href = 'verification.html';
+        }
+    </script>
+    <script type="module" src="JS/payment.js"></script>
+</body>
+</html>

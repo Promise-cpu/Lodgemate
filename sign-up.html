@@ -5,231 +5,64 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - Lodgemate</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #1e293b; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 1.5rem; }
+        .container { width: 100%; max-width: 420px; }
+        .form-card { background: white; padding: 2rem; border-radius: 24px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+        h1 { font-size: 1.75rem; font-weight: 700; text-align: center; margin-bottom: 2rem; }
+        .form-group { margin-bottom: 1.25rem; }
+        label { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.5rem; color: #475569; }
+        
+        .input-wrapper { position: relative; display: flex; align-items: center; }
+        input { width: 100%; padding: 0.75rem 1rem; border: 1px solid #cbd5e1; border-radius: 12px; outline: none; transition: border 0.2s; }
+        input:focus { border-color: #4f46e5; }
+        
+        .toggle-password { position: absolute; right: 1rem; background: none; border: none; color: #64748b; cursor: pointer; display: flex; }
+        .toggle-password:hover { color: #4f46e5; }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            color: #1e293b;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 1.5rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 420px;
-            z-index: 10;
-        }
-
-        .logo-circle {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, #4f46e5, #3b82f6);
-            border-radius: 16px;
-            margin: 0 auto 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.2);
-        }
-
-        .form-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 24px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-        }
-
-        h1 {
-            font-size: 1.75rem;
-            font-weight: 700;
-            text-align: center;
-            color: #0f172a;
-            margin-bottom: 0.5rem;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #64748b;
-            font-size: 0.95rem;
-            margin-bottom: 2rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.25rem;
-        }
-
-        label {
-            display: block;
-            font-size: 0.875rem;
-            font-weight: 500;
-            color: #475569;
-            margin-bottom: 0.5rem;
-        }
-
-        input {
-            width: 100%;
-            padding: 0.8rem 1rem;
-            background-color: #f1f5f9;
-            border: 1px solid transparent;
-            border-radius: 12px;
-            font-size: 1rem;
-            transition: all 0.2s ease;
-        }
-
-        input:focus {
-            outline: none;
-            background-color: white;
-            border-color: #4f46e5;
-            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
-        }
-
-        .error-message {
-            color: #ef4444;
-            font-size: 0.85rem;
-            margin-top: 0.5rem;
-            display: none;
-            background-color: #fef2f2;
-            padding: 0.75rem;
-            border-radius: 8px;
-            border: 1px solid #fee2e2;
-        }
-
-        .btn-primary {
-            width: 100%;
-            padding: 1rem;
-            background-color: #4f46e5;
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 1rem;
-            transition: background 0.2s ease;
-        }
-
-        .btn-primary:hover {
-            background-color: #4338ca;
-        }
-
-        .footer-text {
-            text-align: center;
-            margin-top: 1.5rem;
-            font-size: 0.9rem;
-            color: #64748b;
-        }
-
-        a {
-            color: #4f46e5;
-            text-decoration: none;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .blob {
-            position: absolute;
-            background: rgba(79, 70, 229, 0.07);
-            filter: blur(60px);
-            border-radius: 50%;
-            z-index: 1;
-        }
+        .btn-primary { width: 100%; background: #4f46e5; color: white; border: none; padding: 0.85rem; border-radius: 12px; font-weight: 600; cursor: pointer; margin-top: 1rem; }
+        .error-message { padding: 0.75rem; border-radius: 12px; font-size: 0.85rem; margin-bottom: 1.25rem; display: none; }
+        .footer-text { text-align: center; margin-top: 1.5rem; font-size: 0.85rem; color: #64748b; }
+        .footer-text a { color: #4f46e5; text-decoration: none; }
     </style>
 </head>
 <body>
-    <div class="blob" style="width: 400px; height: 400px; top: -150px; left: -100px;"></div>
-    <div class="blob" style="width: 300px; height: 300px; bottom: -100px; right: -50px; background: rgba(59, 130, 246, 0.08);"></div>
-
     <div class="container">
-        <div class="logo-circle">
-            <span style="font-size: 28px;">🏠</span>
-        </div>
-        
         <div class="form-card">
             <h1>Create Account</h1>
-            <p class="subtitle">Join Lodgemate today</p>
+            <div class="error-message" id="signupError"></div>
             
             <form id="signupForm">
                 <div class="form-group">
-                    <label for="fullName">Full Name</label>
-                    <input type="text" id="fullName" placeholder="John Doe" required>
-                </div>
-
-                <div class="form-group">
                     <label for="email">Email address</label>
-                    <input type="email" id="email" placeholder="name@university.edu" required>
+                    <input type="email" id="email" required>
                 </div>
-                
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input type="password" id="password" placeholder="Minimum 6 characters" required minlength="6">
+                    <div class="input-wrapper">
+                        <input type="password" id="password" required minlength="6">
+                        <button type="button" class="toggle-password" data-target="password">
+                            <i data-lucide="eye"></i>
+                        </button>
+                    </div>
                 </div>
-
-                <div class="error-message" id="signupError"></div>
-                
-                <button type="submit" class="btn-primary">Sign Up</button>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="confirmPassword" required>
+                        <button type="button" class="toggle-password" data-target="confirmPassword">
+                            <i data-lucide="eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Register</button>
             </form>
-
-            <div class="footer-text">
-                Already have an account? <a href="sign-in.html">Sign in</a>
-            </div>
+            
+            <p class="footer-text">Already have an account? <a href="sign-in.html">Sign In</a></p>
         </div>
     </div>
-
-    <!-- JavaScript Logic Handling Supabase Auth -->
-    <script type="module">
-        import { supabase } from './supabase.js';
-
-        document.getElementById('signupForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            const fullName = document.getElementById('fullName').value.trim();
-            const email = document.getElementById('email').value.trim();
-            const password = document.getElementById('password').value;
-            const errorDiv = document.getElementById('signupError');
-            
-            // Hide previous errors
-            errorDiv.style.display = 'none';
-
-            // Call Supabase Sign Up API
-            const { data, error } = await supabase.auth.signUp({
-                email: email,
-                password: password,
-                options: {
-                    // Storing the user's name into user metadata
-                    data: {
-                        full_name: fullName
-                    }
-                }
-            });
-
-            if (error) {
-                // Show error message if registration fails
-                errorDiv.innerText = error.message;
-                errorDiv.style.display = 'block';
-            } else {
-                // Check if email confirmation is required
-                if (data.session === null) {
-                    alert("Registration successful! Please check your email inbox to verify your account.");
-                    window.location.href = 'sign-in.html';
-                } else {
-                    // If email verification is turned off in Supabase dashboard, log them directly in
-                    alert("Account created successfully!");
-                    window.location.href = 'home.html';
-                }
-            }
-        });
-    </script>
+    <script type="module" src="JS/sign-up.js"></script>
 </body>
 </html>

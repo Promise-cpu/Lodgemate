@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account - Lodgemate</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #f8fafc; display: flex; justify-content: center; min-height: 100vh; margin: 0; }
+        .mobile-container { width: 100%; max-width: 420px; background: white; height: 100vh; display: flex; flex-direction: column; padding: 20px; box-sizing: border-box; }
+        .header { font-size: 1.5rem; font-weight: 700; margin-bottom: 30px; }
+        .user-info { margin-bottom: 40px; }
+        .user-name { font-size: 1.2rem; font-weight: 600; color: #1e293b; margin-top: 5px; }
+        .menu-btn { width: 100%; padding: 15px; margin-bottom: 15px; border-radius: 12px; border: 1px solid #e2e8f0; background: white; cursor: pointer; display: flex; align-items: center; gap: 15px; font-weight: 500; font-size: 1rem; text-align: left; transition: all 0.2s ease; }
+        .menu-btn:hover { background: #f8fafc; transform: translateY(-1px); }
+        .menu-btn i { width: 20px; text-align: center; }
+        .danger { color: #ef4444; border-color: #fecaca; margin-top: auto; }
+        .danger:hover { background: #fef2f2; }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="header">Account</div>
+        <div class="user-info">
+            <span>Welcome,</span>
+            <div id="userName" class="user-name">Loading...</div>
+        </div>
+        
+        <button class="menu-btn" onclick="window.location.href='profile.html'"><i class="fas fa-user-edit"></i> Edit Profile</button>
+        <button class="menu-btn" onclick="window.location.href='agent.html'"><i class="fas fa-user-shield"></i> Edit Agency Information</button>
+        <button class="menu-btn" onclick="window.location.href='verification.html'"><i class="fas fa-check-circle"></i> Get Verified</button>
+        <button class="menu-btn" id="signOutBtn"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+        
+        <button class="menu-btn danger" id="deleteAccountBtn"><i class="fas fa-trash"></i> Delete Account</button>
+    </div>
+    
+    <!-- Adjust this path if your JS folder is lowercase 'js/account.js' -->
+    <script type="module" src="JS/account.js"></script>
+</body>
+</html>
