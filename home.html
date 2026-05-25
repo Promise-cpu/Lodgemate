@@ -4,33 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lodgemate - Find Agents</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body { background-color: #f8fafc; display: flex; justify-content: center; min-height: 100vh; }
-        .mobile-container { width: 100%; max-width: 420px; height: 100vh; background-color: white; display: flex; flex-direction: column; position: relative; }
+    
+    <script type="module" src="JS/theme.js"></script>
 
-        .header { background: white; padding: 15px; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 100; }
+    <style>
+        /* Theme Variables - Maintained for Dark Mode compatibility */
+        :root {
+            --bg-body: #f8fafc;
+            --bg-white: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --primary: #4f46e5;
+        }
+
+        body.dark-mode {
+            --bg-body: #0f172a;
+            --bg-white: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-body); display: flex; justify-content: center; min-height: 100vh; }
+        .mobile-container { width: 100%; max-width: 420px; height: 100vh; background-color: var(--bg-white); display: flex; flex-direction: column; position: relative; transition: background 0.3s; }
+
+        .header { background: var(--bg-white); padding: 15px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; transition: background 0.3s; }
         .search-row { display: flex; width: 100%; gap: 8px; align-items: center; }
         
-        .search-container { flex: 1; position: relative; }
-        .search-container i { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 0.9rem; }
-        .search-input { width: 100%; padding: 10px 10px 10px 30px; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; font-size: 0.85rem; }
+        .search-container { flex: 1; position: relative; display: flex; align-items: center; }
+        
+        /* Updated SVG styling for Search Icon */
+        .search-container svg { position: absolute; left: 10px; color: var(--text-muted); width: 0.9rem; height: 0.9rem; }
+        .search-input { width: 100%; padding: 10px 10px 10px 32px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-body); color: var(--text-main); font-size: 0.85rem; }
 
         .select-group { display: flex; gap: 5px; flex-shrink: 0; }
         .campus-select-wrapper { position: relative; }
-        .campus-select { appearance: none; background-color: #4f46e5; color: white; padding: 10px 25px 10px 10px; border-radius: 10px; border: none; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
-        .campus-select option { background-color: white; color: #1e293b; }
+        .campus-select { appearance: none; background-color: var(--primary); color: white; padding: 10px 25px 10px 10px; border-radius: 10px; border: none; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+        .campus-select option { background-color: var(--bg-white); color: var(--text-main); }
 
-        .content-area { flex: 1; padding: 16px; overflow-y: auto; background-color: #f8fafc; }
+        .content-area { flex: 1; padding: 16px; overflow-y: auto; background-color: var(--bg-body); }
         .agents-list-container { display: flex; flex-direction: column; gap: 12px; }
         
         .agent-rectangular-card { 
             display: flex; 
             align-items: center; 
-            background: white; 
-            border: 1px solid #e2e8f0; 
+            background: var(--bg-white); 
+            border: 1px solid var(--border); 
             border-radius: 14px; 
             padding: 14px; 
             width: 100%; 
@@ -44,29 +66,50 @@
             width: 52px; 
             height: 52px; 
             border-radius: 50%; 
-            background: #e2e8f0; 
+            background: var(--border); 
             overflow: hidden; 
             flex-shrink: 0; 
             display: flex;
             align-items: center;
             justify-content: center;
             margin-right: 14px;
-            border: 2px solid #f1f5f9;
+            border: 2px solid var(--bg-body);
         }
         .agent-avatar-frame img { width: 100%; height: 100%; object-fit: cover; }
-        .agent-avatar-frame i { color: #94a3b8; font-size: 1.5rem; }
+        .agent-avatar-frame i { color: var(--text-muted); font-size: 1.5rem; }
         
         .agent-details { flex: 1; min-width: 0; }
-        .agent-fullname { font-size: 0.95rem; font-weight: 600; color: #1e293b; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .agent-subtext { font-size: 0.75rem; color: #64748b; font-weight: 400; }
+        .agent-fullname { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .agent-subtext { font-size: 0.75rem; color: var(--text-muted); font-weight: 400; }
         
-        .chevron-action { color: #cbd5e1; font-size: 0.85rem; padding-left: 8px; }
+        .chevron-action { color: var(--border); font-size: 0.85rem; padding-left: 8px; }
 
-        .bottom-nav { border-top: 1px solid #e2e8f0; background: white; padding: 10px 24px; display: flex; justify-content: space-between; }
-        .nav-item { text-decoration: none; color: #94a3b8; text-align: center; font-size: 0.8rem; transition: color 0.2s; }
-        .nav-item.active { color: #4f46e5; }
-
-        .no-results { padding: 40px 20px; text-align: center; color: #94a3b8; font-size: 0.9rem; }
+       .bottom-nav { 
+            border-top: 1px solid var(--border); 
+            background: var(--bg-white); 
+            padding: 10px 24px; 
+            display: flex; 
+            justify-content: space-between; 
+        }
+        
+        .nav-item { 
+            text-decoration: none; 
+            color: var(--text-muted); 
+            text-align: center; 
+            font-size: 0.8rem; 
+            transition: color 0.2s; 
+        }
+        
+        /* Keeps SVGs exactly consistent scale */
+        .nav-item svg { 
+            width: 16px; 
+            height: 16px; 
+            vertical-align: middle;
+            margin-bottom: 2px;
+        }
+        
+        .nav-item.active { color: var(--primary); }
+        .no-results { padding: 40px 20px; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
     </style>
 </head>
 <body>
@@ -74,7 +117,9 @@
         <div class="header">
             <div class="search-row">
                 <div class="search-container">
-                    <i class="fas fa-search"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor">
+                        <path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/>
+                    </svg>
                     <input type="text" class="search-input" id="searchInput" placeholder="Search by name..." autocomplete="off">
                 </div>
                 <div class="select-group">
@@ -106,12 +151,7 @@
             <div class="agents-list-container" id="agentsGrid"></div>
         </div>
 
-        <div class="bottom-nav">
-            <a href="home.html" class="nav-item active"><i class="fas fa-home"></i><br>Home</a>
-            <a href="updates.html" class="nav-item"><i class="fas fa-bell"></i><br>Updates</a>
-            <a href="chat-catalogue.html" class="nav-item"><i class="fas fa-comment-dots"></i><br>Chat</a>
-            <a href="sign-up.html" id="authNav" class="nav-item"><i class="fas fa-user-circle"></i><br>Agent</a>
-        </div>
+      <script type="module" src="JS/navigation.js"></script>
     </div>
     <script type="module" src="JS/home.js"></script>
 </body>

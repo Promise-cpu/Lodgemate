@@ -1,3 +1,4 @@
+// FILE: profile.js
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, updatePassword, EmailAuthProvider, reauthenticateWithCredential } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
@@ -39,11 +40,10 @@ let currentPhotoURL = null;
 // Show toast notification
 function showToast(message, isError = false) {
     toast.textContent = message;
-    toast.style.backgroundColor = isError ? '#ef4444' : '#1e293b';
+    toast.style.backgroundColor = isError ? 'var(--toast-error-bg, #ef4444)' : 'var(--toast-bg, #1e293b)';
     toast.style.display = 'block';
     setTimeout(() => {
         toast.style.display = 'none';
-        toast.style.backgroundColor = '#1e293b';
     }, 3000);
 }
 

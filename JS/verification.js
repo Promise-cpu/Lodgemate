@@ -1,4 +1,4 @@
-// verification.js
+// FILE: verification.js
 
 // Get DOM elements
 const backBtn = document.getElementById('backBtn');

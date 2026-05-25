@@ -1,6 +1,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
 import { getAuth, signOut, deleteUser, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
 import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+import { toggleTheme } from './theme.js';
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
@@ -20,9 +21,26 @@ const db = getFirestore(app);
 
 const userNameEl = document.getElementById("userName");
 
-// Monitor Auth State
+// Theme Toggle Button Event Listener
+document.getElementById('themeToggleBtn').addEventListener('click', () => {
+    toggleTheme();
+});
+
+// Monitor Auth State & Sync Shared Bottom Nav System
 onAuthStateChanged(auth, async (user) => {
+    // Dynamic bottom nav links (Injected by navigation.js)
+    const authNav = document.getElementById('authNav');
+    const authLabel = document.getElementById('authLabel');
+    const iconLoggedIn = document.getElementById('icon-logged-in');
+    const iconLoggedOut = document.getElementById('icon-logged-out');
+
     if (user) {
+        // 1. Keep dynamic tab values matched and active on account screen
+        if (authNav) authNav.href = "account.html";
+        if (authLabel) authLabel.textContent = "Account";
+        if (iconLoggedIn) iconLoggedIn.style.display = "inline-block";
+        if (iconLoggedOut) iconLoggedOut.style.display = "none";
+
         try {
             // Fetch user display name from Firestore collection 'users'
             const userDocRef = doc(db, "users", user.uid);
@@ -39,7 +57,12 @@ onAuthStateChanged(auth, async (user) => {
             userNameEl.textContent = user.email; 
         }
     } else {
-        // Redirect to signup/login if no user session is active
+        // 2. Adjust navigation labels and break session to sign up if logged out
+        if (authNav) authNav.href = "sign-up.html";
+        if (authLabel) authLabel.textContent = "Agent";
+        if (iconLoggedIn) iconLoggedIn.style.display = "none";
+        if (iconLoggedOut) iconLoggedOut.style.display = "inline-block";
+
         window.location.href = "sign-up.html";
     }
 });

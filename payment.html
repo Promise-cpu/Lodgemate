@@ -1,3 +1,4 @@
+<!-- FILE: payment.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,35 +15,98 @@
             box-sizing: border-box;
         }
 
+        /* Light Mode (Default) Variables */
+        :root {
+            --bg-body: #f8fafc;
+            --bg-container: white;
+            --bg-header: white;
+            --border-color: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-tertiary: #475569;
+            --text-muted: #94a3b8;
+            --card-bg: white;
+            --shadow-sm: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.05);
+            --amount-bg: #f8fafc;
+            --amount-border: #e2e8f0;
+            --user-info-bg: #f0fdf4;
+            --user-info-border: #dcfce7;
+            --user-info-text: #166534;
+            --btn-primary: #10b981;
+            --btn-primary-hover: #059669;
+            --btn-cancel-bg: white;
+            --btn-cancel-text: #64748b;
+            --btn-cancel-border: #e2e8f0;
+            --btn-cancel-hover: #f8fafc;
+            --security-text: #94a3b8;
+            --nav-bg: white;
+            --nav-text: #94a3b8;
+            --back-btn-color: #1e293b;
+            --payment-icon-color: #10b981;
+        }
+
+        /* Dark Mode Variables */
+        body.dark-mode {
+            --bg-body: #0f172a;
+            --bg-container: #1e293b;
+            --bg-header: #1e293b;
+            --border-color: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-tertiary: #cbd5e1;
+            --text-muted: #64748b;
+            --card-bg: #1e293b;
+            --shadow-sm: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.2);
+            --amount-bg: #0f172a;
+            --amount-border: #334155;
+            --user-info-bg: #064e3b;
+            --user-info-border: #065f46;
+            --user-info-text: #a7f3d0;
+            --btn-primary: #059669;
+            --btn-primary-hover: #10b981;
+            --btn-cancel-bg: #1e293b;
+            --btn-cancel-text: #94a3b8;
+            --btn-cancel-border: #475569;
+            --btn-cancel-hover: #334155;
+            --security-text: #64748b;
+            --nav-bg: #1e293b;
+            --nav-text: #64748b;
+            --back-btn-color: #f1f5f9;
+            --payment-icon-color: #34d399;
+        }
+
         body {
-            background-color: #f8fafc;
+            background-color: var(--bg-body);
             display: flex;
             justify-content: center;
             min-height: 100vh;
             font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease;
         }
 
         .mobile-container {
             width: 100%;
             max-width: 420px;
             height: 100vh;
-            background-color: white;
+            background-color: var(--bg-container);
             display: flex;
             flex-direction: column;
             position: relative;
             overflow-y: auto;
+            transition: background-color 0.3s ease;
         }
 
         .header {
-            background: white;
+            background: var(--bg-header);
             padding: 1rem;
-            border-bottom: 0.0625rem solid #e2e8f0;
+            border-bottom: 0.0625rem solid var(--border-color);
             position: sticky;
             top: 0;
             z-index: 100;
             display: flex;
             align-items: center;
             gap: 1rem;
+            transition: background-color 0.3s ease, border-color 0.2s ease;
         }
 
         .back-btn {
@@ -51,14 +115,38 @@
             font-size: 1.2rem;
             cursor: pointer;
             padding: 0.5rem;
-            color: #1e293b;
+            color: var(--back-btn-color);
+            transition: color 0.2s ease;
         }
 
         .header-title {
             font-size: 1.2rem;
             font-weight: 600;
-            color: #1e293b;
+            color: var(--text-primary);
             flex: 1;
+            transition: color 0.2s ease;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle-btn {
+            background: var(--amount-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 5px 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+        .theme-toggle-btn i {
+            font-size: 14px;
+        }
+        .theme-toggle-btn:hover {
+            background: var(--border-color);
         }
 
         .content-area {
@@ -68,12 +156,13 @@
         }
 
         .payment-card {
-            background: white;
+            background: var(--card-bg);
             border-radius: 1rem;
             padding: 1.5rem;
-            border: 0.0625rem solid #e2e8f0;
-            box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.05);
+            border: 0.0625rem solid var(--border-color);
+            box-shadow: var(--shadow-sm);
             margin-bottom: 1rem;
+            transition: background-color 0.3s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .payment-header {
@@ -83,69 +172,78 @@
 
         .payment-header i {
             font-size: 3rem;
-            color: #10b981;
+            color: var(--payment-icon-color);
             margin-bottom: 0.5rem;
+            transition: color 0.2s ease;
         }
 
         .payment-header h2 {
             font-size: 1.25rem;
             font-weight: 600;
-            color: #1e293b;
+            color: var(--text-primary);
             margin-bottom: 0.25rem;
+            transition: color 0.2s ease;
         }
 
         .payment-header p {
             font-size: 0.75rem;
-            color: #64748b;
+            color: var(--text-secondary);
+            transition: color 0.2s ease;
         }
 
         .amount-box {
-            background: #f8fafc;
+            background: var(--amount-bg);
             border-radius: 0.75rem;
             padding: 1rem;
             text-align: center;
             margin-bottom: 1.5rem;
-            border: 0.0625rem solid #e2e8f0;
+            border: 0.0625rem solid var(--amount-border);
+            transition: background-color 0.3s ease, border-color 0.2s ease;
         }
 
         .amount-label {
             font-size: 0.75rem;
-            color: #64748b;
+            color: var(--text-secondary);
             margin-bottom: 0.5rem;
+            transition: color 0.2s ease;
         }
 
         .amount-value {
             font-size: 2rem;
             font-weight: 800;
-            color: #1e293b;
+            color: var(--text-primary);
+            transition: color 0.2s ease;
         }
 
         .user-info {
-            background: #f0fdf4;
+            background: var(--user-info-bg);
             border-radius: 0.75rem;
             padding: 0.75rem;
             margin-bottom: 1.5rem;
-            border: 0.0625rem solid #dcfce7;
+            border: 0.0625rem solid var(--user-info-border);
             display: flex;
             align-items: center;
             gap: 0.5rem;
+            transition: background-color 0.3s ease, border-color 0.2s ease;
         }
 
         .user-info i {
-            color: #10b981;
+            color: var(--payment-icon-color);
             font-size: 1rem;
+            transition: color 0.2s ease;
         }
 
         .user-info span {
             font-size: 0.75rem;
-            color: #166534;
+            color: var(--user-info-text);
             flex: 1;
+            transition: color 0.2s ease;
         }
 
         .payment-btn {
             width: 100%;
             padding: 1rem;
-            background: #10b981;
+            background: var(--btn-primary);
             color: white;
             border: none;
             border-radius: 0.75rem;
@@ -161,7 +259,7 @@
         }
 
         .payment-btn:hover {
-            background: #059669;
+            background: var(--btn-primary-hover);
         }
 
         .payment-btn:disabled {
@@ -172,9 +270,9 @@
         .cancel-btn {
             width: 100%;
             padding: 0.75rem;
-            background: white;
-            color: #64748b;
-            border: 0.0625rem solid #e2e8f0;
+            background: var(--btn-cancel-bg);
+            color: var(--btn-cancel-text);
+            border: 0.0625rem solid var(--btn-cancel-border);
             border-radius: 0.75rem;
             font-size: 0.875rem;
             cursor: pointer;
@@ -182,27 +280,29 @@
         }
 
         .cancel-btn:hover {
-            background: #f8fafc;
+            background: var(--btn-cancel-hover);
         }
 
         .security-note {
             text-align: center;
             font-size: 0.65rem;
-            color: #94a3b8;
+            color: var(--security-text);
             margin-top: 1rem;
+            transition: color 0.2s ease;
         }
 
         .bottom-nav {
-            border-top: 0.0625rem solid #e2e8f0;
-            background: white;
+            border-top: 0.0625rem solid var(--border-color);
+            background: var(--nav-bg);
             padding: 0.625rem 1.5rem;
             display: flex;
             justify-content: space-between;
+            transition: background-color 0.3s ease, border-color 0.2s ease;
         }
 
         .nav-item {
             text-decoration: none;
-            color: #94a3b8;
+            color: var(--nav-text);
             text-align: center;
             font-size: 0.7rem;
             transition: color 0.2s;
@@ -214,6 +314,16 @@
             margin-bottom: 0.2rem;
             display: block;
         }
+
+        /* Spinner animation */
+        .fa-spinner {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
     </style>
 </head>
 <body>
@@ -221,7 +331,10 @@
         <div class="header">
             <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></button>
             <div class="header-title">Complete Payment</div>
-            <div style="width: 2rem;"></div>
+            <button class="theme-toggle-btn" id="themeToggleBtn">
+                <i class="fas fa-moon"></i> 
+                <span id="themeToggleText">Dark</span>
+            </button>
         </div>
 
         <div class="content-area">
@@ -269,6 +382,7 @@
             window.location.href = 'verification.html';
         }
     </script>
+    <script type="module" src="JS/theme.js"></script>
     <script type="module" src="JS/payment.js"></script>
 </body>
 </html>

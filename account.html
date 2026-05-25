@@ -5,37 +5,132 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Account - Lodgemate</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script type="module" src="JS/theme.js"></script>
+
     <style>
-        body { font-family: 'Inter', sans-serif; background: #f8fafc; display: flex; justify-content: center; min-height: 100vh; margin: 0; }
-        .mobile-container { width: 100%; max-width: 420px; background: white; height: 100vh; display: flex; flex-direction: column; padding: 20px; box-sizing: border-box; }
-        .header { font-size: 1.5rem; font-weight: 700; margin-bottom: 30px; }
-        .user-info { margin-bottom: 40px; }
-        .user-name { font-size: 1.2rem; font-weight: 600; color: #1e293b; margin-top: 5px; }
-        .menu-btn { width: 100%; padding: 15px; margin-bottom: 15px; border-radius: 12px; border: 1px solid #e2e8f0; background: white; cursor: pointer; display: flex; align-items: center; gap: 15px; font-weight: 500; font-size: 1rem; text-align: left; transition: all 0.2s ease; }
-        .menu-btn:hover { background: #f8fafc; transform: translateY(-1px); }
+        /* Theme Variables - Mirroring Home Page Identically */
+        :root {
+            --bg-body: #f8fafc;
+            --bg-white: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --primary: #4f46e5;
+        }
+
+        body.dark-mode {
+            --bg-body: #0f172a;
+            --bg-white: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-body); display: flex; justify-content: center; min-height: 100vh; }
+        
+        .mobile-container { 
+            width: 100%; 
+            max-width: 420px; 
+            height: 100vh; 
+            background-color: var(--bg-white); 
+            display: flex; 
+            flex-direction: column; 
+            position: relative; 
+            transition: background 0.3s; 
+        }
+
+        /* Account Content Presentation Containers */
+        .content-area { 
+            flex: 1; 
+            padding: 20px; 
+            overflow-y: auto; 
+            background-color: var(--bg-body); 
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header { font-size: 1.5rem; font-weight: 700; margin-bottom: 30px; color: var(--text-main); }
+        .user-info { margin-bottom: 40px; color: var(--text-main); }
+        .user-name { font-size: 1.2rem; font-weight: 600; margin-top: 5px; }
+        
+        .menu-btn { 
+            width: 100%; 
+            padding: 15px; 
+            margin-bottom: 15px; 
+            border-radius: 12px; 
+            border: 1px solid var(--border); 
+            background: var(--bg-white); 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            font-weight: 500; 
+            font-size: 1rem; 
+            text-align: left; 
+            transition: all 0.2s ease; 
+            color: var(--text-main); 
+        }
+        .menu-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
         .menu-btn i { width: 20px; text-align: center; }
+        
         .danger { color: #ef4444; border-color: #fecaca; margin-top: auto; }
         .danger:hover { background: #fef2f2; }
+
+        /* ==========================================================================
+           PIXEL-PERFECT NAVIGATION STYLES FROM HOME PAGE
+           ========================================================================== */
+        .bottom-nav { 
+            border-top: 1px solid var(--border); 
+            background: var(--bg-white); 
+            padding: 10px 24px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+        }
+        
+        .nav-item { 
+            text-decoration: none; 
+            color: var(--text-muted); 
+            text-align: center; 
+            font-size: 0.8rem; 
+            transition: color 0.2s; 
+        }
+        
+        .nav-item svg { 
+            width: 16px; 
+            height: 16px; 
+            vertical-align: middle;
+            margin-bottom: 2px;
+        }
+        
+        .nav-item.active { color: var(--primary); }
     </style>
 </head>
 <body>
     <div class="mobile-container">
-        <div class="header">Account</div>
-        <div class="user-info">
-            <span>Welcome,</span>
-            <div id="userName" class="user-name">Loading...</div>
+        <div class="content-area">
+            <div class="header">Account</div>
+            <div class="user-info">
+                <span>Welcome,</span>
+                <div id="userName" class="user-name">Loading...</div>
+            </div>
+            
+            <button class="menu-btn" onclick="window.location.href='profile.html'"><i class="fas fa-user-edit"></i> Edit Profile</button>
+            <button class="menu-btn" onclick="window.location.href='agent.html'"><i class="fas fa-user-shield"></i> Edit Agency Information</button>
+            <button class="menu-btn" onclick="window.location.href='verification.html'"><i class="fas fa-check-circle"></i> Get Verified</button>
+            
+            <button class="menu-btn" id="themeToggleBtn"><i class="fas fa-moon"></i> Toggle Dark Mode</button>
+            
+            <button class="menu-btn" id="signOutBtn"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+            <button class="menu-btn danger" id="deleteAccountBtn"><i class="fas fa-trash"></i> Delete Account</button>
         </div>
         
-        <button class="menu-btn" onclick="window.location.href='profile.html'"><i class="fas fa-user-edit"></i> Edit Profile</button>
-        <button class="menu-btn" onclick="window.location.href='agent.html'"><i class="fas fa-user-shield"></i> Edit Agency Information</button>
-        <button class="menu-btn" onclick="window.location.href='verification.html'"><i class="fas fa-check-circle"></i> Get Verified</button>
-        <button class="menu-btn" id="signOutBtn"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
-        
-        <button class="menu-btn danger" id="deleteAccountBtn"><i class="fas fa-trash"></i> Delete Account</button>
+        <script type="module" src="JS/navigation.js"></script>
     </div>
     
-    <!-- Adjust this path if your JS folder is lowercase 'js/account.js' -->
     <script type="module" src="JS/account.js"></script>
 </body>
 </html>

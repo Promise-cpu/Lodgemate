@@ -1,3 +1,4 @@
+<!-- FILE: profile.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,6 +8,56 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* Define Light Mode (Default) Variables */
+        :root {
+            --bg-body: #f8fafc;
+            --bg-container: #f8fafc;
+            --bg-top-nav: white;
+            --border-color: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --text-label: #475569;
+            --card-bg: white;
+            --input-bg: white;
+            --input-border: #cbd5e1;
+            --input-disabled-bg: #f8fafc;
+            --input-disabled-text: #64748b;
+            --avatar-frame-bg: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+            --toggle-btn-bg: #eef2ff;
+            --toggle-btn-text: #4f46e5;
+            --cancel-btn-bg: #fee2e2;
+            --cancel-btn-text: #ef4444;
+            --toast-bg: #1e293b;
+            --toast-error-bg: #ef4444;
+            --shadow-sm: 0 0 20px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 10px rgba(79, 70, 229, 0.1);
+        }
+
+        /* Define Dark Mode Variables */
+        body.dark-mode {
+            --bg-body: #0f172a;
+            --bg-container: #0f172a;
+            --bg-top-nav: #1e293b;
+            --border-color: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-label: #cbd5e1;
+            --card-bg: #1e293b;
+            --input-bg: #334155;
+            --input-border: #475569;
+            --input-disabled-bg: #0f172a;
+            --input-disabled-text: #94a3b8;
+            --avatar-frame-bg: linear-gradient(135deg, #4f46e5, #818cf8);
+            --toggle-btn-bg: #334155;
+            --toggle-btn-text: #a5b4fc;
+            --cancel-btn-bg: #7f1d1d;
+            --cancel-btn-text: #fca5a5;
+            --toast-bg: #0f172a;
+            --toast-error-bg: #b91c1c;
+            --shadow-sm: 0 0 20px rgba(0,0,0,0.2);
+            --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -15,30 +66,33 @@
         }
         
         body {
-            background-color: #f8fafc;
+            background-color: var(--bg-body);
             display: flex;
             justify-content: center;
             min-height: 100vh;
+            transition: background-color 0.3s ease, color 0.2s ease;
         }
 
         .mobile-container {
             width: 100%;
             max-width: 420px;
             height: 100vh;
-            background-color: #f8fafc;
+            background-color: var(--bg-container);
             display: flex;
             flex-direction: column;
             position: relative;
-            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            box-shadow: var(--shadow-sm);
+            transition: background-color 0.3s ease;
         }
         
         .top-nav {
-            background-color: white;
+            background-color: var(--bg-top-nav);
             padding: 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.3s ease, border-color 0.2s ease;
         }
         
         .back-icon {
@@ -51,7 +105,8 @@
         .app-title {
             font-size: 18px;
             font-weight: 700;
-            color: #0f172a;
+            color: var(--text-primary);
+            transition: color 0.2s ease;
         }
         
         .save-btn {
@@ -94,13 +149,14 @@
             width: 84px;
             height: 84px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+            background: var(--avatar-frame-bg);
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.1);
-            border: 3px solid white;
+            box-shadow: var(--shadow-md);
+            border: 3px solid var(--bg-top-nav);
             overflow: hidden;
+            transition: background 0.3s ease, border-color 0.2s ease;
         }
         
         .avatar-frame img {
@@ -125,7 +181,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 2px solid white;
+            border: 2px solid var(--bg-top-nav);
             cursor: pointer;
         }
         
@@ -137,21 +193,24 @@
         .section-header h2 {
             font-size: 1.3rem;
             font-weight: 700;
-            color: #0f172a;
+            color: var(--text-primary);
             margin-bottom: 4px;
+            transition: color 0.2s ease;
         }
         
         .section-header p {
             font-size: 0.85rem;
-            color: #64748b;
+            color: var(--text-secondary);
+            transition: color 0.2s ease;
         }
         
         .form-section {
-            background: white;
+            background: var(--card-bg);
             border-radius: 20px;
             padding: 20px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--border-color);
             margin-bottom: 20px;
+            transition: background-color 0.3s ease, border-color 0.2s ease;
         }
         
         .form-group {
@@ -173,42 +232,45 @@
         .form-label {
             font-size: 0.8rem;
             font-weight: 600;
-            color: #475569;
+            color: var(--text-label);
             text-transform: uppercase;
             letter-spacing: 0.03em;
+            transition: color 0.2s ease;
         }
         
         .edit-toggle-btn {
             font-size: 0.78rem;
             font-weight: 600;
-            color: #4f46e5;
-            background: #eef2ff;
+            color: var(--toggle-btn-text);
+            background: var(--toggle-btn-bg);
             border: none;
             padding: 4px 10px;
             border-radius: 6px;
             cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
         }
         
         .edit-toggle-btn.cancel {
-            background-color: #fee2e2;
-            color: #ef4444;
+            background-color: var(--cancel-btn-bg);
+            color: var(--cancel-btn-text);
         }
         
         .form-input {
             width: 100%;
             padding: 11px 14px;
             border-radius: 10px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid var(--input-border);
             font-size: 0.92rem;
-            color: #1e293b;
+            color: var(--text-primary);
             outline: none;
-            background: white;
+            background: var(--input-bg);
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
         }
         
         .form-input:disabled {
-            background-color: #f8fafc;
-            color: #64748b;
-            border-color: #e2e8f0;
+            background-color: var(--input-disabled-bg);
+            color: var(--input-disabled-text);
+            border-color: var(--border-color);
         }
         
         .password-wrapper {
@@ -238,7 +300,7 @@
             bottom: 30px;
             left: 50%;
             transform: translateX(-50%);
-            background: #1e293b;
+            background: var(--toast-bg);
             color: white;
             padding: 10px 20px;
             border-radius: 20px;
@@ -249,6 +311,7 @@
             z-index: 100;
             max-width: 80%;
             text-align: center;
+            transition: background-color 0.2s ease;
         }
         
         .loading-spinner {
@@ -274,7 +337,26 @@
             border-radius: 50%;
             width: 12px;
             height: 12px;
-            border: 2px solid white;
+            border: 2px solid var(--bg-top-nav);
+        }
+
+        /* Theme Toggle Button Styles */
+        .theme-toggle-btn {
+            background: var(--toggle-btn-bg);
+            border: none;
+            border-radius: 20px;
+            padding: 5px 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--toggle-btn-text);
+            transition: all 0.2s ease;
+        }
+        .theme-toggle-btn i {
+            font-size: 14px;
         }
     </style>
 </head>
@@ -285,7 +367,13 @@
                 <i class="fas fa-chevron-left"></i>
             </div>
             <div class="app-title">Profile Settings</div>
-            <button class="save-btn" id="saveBtn">Update</button>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <button class="theme-toggle-btn" id="themeToggleBtn">
+                    <i class="fas fa-moon"></i> 
+                    <span id="themeToggleText">Dark</span>
+                </button>
+                <button class="save-btn" id="saveBtn">Update</button>
+            </div>
         </div>
         
         <div class="content-area">
@@ -335,6 +423,8 @@
         <div class="toast-notification" id="toast">Changes successfully synchronized</div>
     </div>
     
+    <!-- Link to your existing theme.js -->
+    <script type="module" src="JS/theme.js"></script>
     <script type="module" src="JS/auth-guard.js"></script>
     <script type="module" src="JS/profile.js"></script>
 </body>

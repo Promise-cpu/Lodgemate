@@ -6,106 +6,58 @@
     <title>Chat - Lodgemate</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script type="module" src="JS/theme.js"></script>
+
     <style>
+        /* Theme Variables */
+        :root {
+            --bg-color: #f8fafc;
+            --white: #ffffff;
+            --text-main: #111;
+            --text-sub: #667781;
+            --border-color: #e2e8f0;
+            --primary: #075e54;
+            --input-bg: #f0f2f5;
+            --bubble-sent: #dcf8c5;
+            --bubble-received: #ffffff;
+        }
+
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --white: #1e293b;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --border-color: #334155;
+            --primary: #0f172a;
+            --input-bg: #0f172a;
+            --bubble-sent: #14532d;
+            --bubble-received: #334155;
+        }
+
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body { background-color: #f8fafc; display: flex; justify-content: center; min-height: 100vh; }
-        .mobile-container { width: 100%; max-width: 420px; height: 100vh; background-color: #f0f2f5; display: flex; flex-direction: column; position: relative; }
+        body { background-color: var(--bg-color); display: flex; justify-content: center; min-height: 100vh; }
+        .mobile-container { width: 100%; max-width: 420px; height: 100vh; background-color: var(--input-bg); display: flex; flex-direction: column; position: relative; transition: background 0.3s; }
         
-        /* Chat Header */
         .chat-header { 
-            background: #075e54; 
+            background: var(--primary); 
             padding: 12px 16px; 
             display: flex; 
             align-items: center; 
             gap: 12px; 
             color: white;
         }
-        .back-btn { 
-            background: none; 
-            border: none; 
-            color: white; 
-            font-size: 1.2rem; 
-            cursor: pointer;
-            padding: 8px;
-        }
-        .agent-avatar { 
-            width: 40px; 
-            height: 40px; 
-            border-radius: 50%; 
-            background: #128c7e; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center;
-            overflow: hidden;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-        .agent-avatar:hover { 
-            transform: scale(1.05);
-        }
+        .back-btn { background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer; padding: 8px; }
+        .agent-avatar { width: 40px; height: 40px; border-radius: 50%; background: #128c7e; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; }
         .agent-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .agent-avatar i { font-size: 1.5rem; color: white; }
         .agent-info { flex: 1; }
-        .agent-name { font-weight: 600; font-size: 1rem; }
-        .agent-status { font-size: 0.7rem; opacity: 0.9; }
-        .whatsapp-icon { 
-            background: #25D366; 
-            width: 36px; 
-            height: 36px; 
-            border-radius: 50%; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-        .whatsapp-icon:hover { transform: scale(1.05); }
+        .agent-name { font-weight: 600; font-size: 1rem; color: white; }
+        .agent-status { font-size: 0.7rem; opacity: 0.9; color: white; }
         
-        /* Image Expansion Modal */
-        .image-modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.9);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-        }
-        .image-modal img {
-            max-width: 90%;
-            max-height: 90%;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid white;
-            box-shadow: 0 0 30px rgba(0,0,0,0.5);
-        }
-        .close-modal {
-            position: absolute;
-            top: 20px;
-            right: 35px;
-            color: white;
-            font-size: 40px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .close-modal:hover {
-            color: #ccc;
-        }
-        
-        /* Messages Area - WhatsApp Style */
         #messages-area { 
-            flex: 1; 
-            padding: 16px; 
-            overflow-y: auto; 
-            display: flex; 
-            flex-direction: column; 
-            gap: 8px;
-            background-image: url('https://web.whatsapp.com/img/bg-chat-tile-dark_a4be512e7195b6b733d9110b408f075d.png');
-            background-repeat: repeat;
+            flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+            background-color: var(--bg-color);
         }
         
         .message-wrapper { display: flex; margin-bottom: 8px; }
@@ -113,143 +65,16 @@
         .message-wrapper.received { justify-content: flex-start; }
         
         .message-bubble {
-            max-width: 70%;
-            padding: 8px 12px;
-            border-radius: 18px;
-            position: relative;
-            word-wrap: break-word;
+            max-width: 70%; padding: 8px 12px; border-radius: 18px; position: relative; word-wrap: break-word;
         }
-        .sent .message-bubble {
-            background: #dcf8c5;
-            color: #111;
-            border-bottom-right-radius: 4px;
-        }
-        .received .message-bubble {
-            background: white;
-            color: #111;
-            border-bottom-left-radius: 4px;
-        }
+        .sent .message-bubble { background: var(--bubble-sent); color: var(--text-main); border-bottom-right-radius: 4px; }
+        .received .message-bubble { background: var(--bubble-received); color: var(--text-main); border-bottom-left-radius: 4px; }
         .message-text { font-size: 0.9rem; line-height: 1.4; }
-        .message-time { 
-            font-size: 0.65rem; 
-            color: #667781; 
-            margin-top: 4px;
-            text-align: right;
-        }
+        .message-time { font-size: 0.65rem; color: var(--text-sub); margin-top: 4px; text-align: right; }
         
-        /* Voice Message Styles */
-        .voice-controls {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            min-width: 200px;
-        }
-        .play-pause-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 1.2rem;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #075e54;
-        }
-        .voice-wave {
-            flex: 1;
-            height: 24px;
-            display: flex;
-            align-items: center;
-            gap: 2px;
-        }
-        .wave-bar {
-            width: 3px;
-            background: currentColor;
-            border-radius: 2px;
-            transition: height 0.1s;
-        }
-        .voice-duration { 
-            font-size: 0.7rem; 
-            color: #667781;
-            min-width: 35px;
-        }
-        
-        /* Input Area */
-        .input-area { 
-            padding: 12px 16px; 
-            background: #f0f2f5; 
-            display: flex; 
-            gap: 10px; 
-            align-items: center;
-            border-top: 1px solid #e2e8f0;
-        }
-        #messageInput { 
-            flex: 1; 
-            padding: 10px 16px; 
-            border-radius: 24px; 
-            border: none; 
-            outline: none; 
-            background: white;
-            font-size: 0.9rem;
-        }
-        .icon-btn { 
-            border: none; 
-            background: #075e54; 
-            color: white; 
-            width: 42px; 
-            height: 42px; 
-            border-radius: 50%; 
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
-        .icon-btn:hover { opacity: 0.9; }
-        .recording-btn { background: #dc4a4a !important; animation: pulse 1s infinite; }
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-        
-        /* Audio Player Styling */
-        audio {
-            height: 36px;
-            border-radius: 20px;
-            max-width: 200px;
-        }
-        
-        /* Typing Indicator */
-        .typing-indicator {
-            padding: 8px 12px;
-            background: white;
-            border-radius: 18px;
-            display: inline-flex;
-            gap: 4px;
-            align-items: center;
-        }
-        .typing-dot {
-            width: 6px;
-            height: 6px;
-            background: #667781;
-            border-radius: 50%;
-            animation: typing 1.4s infinite;
-        }
-        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
-        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
-        @keyframes typing {
-            0%, 60%, 100% { transform: translateY(0); }
-            30% { transform: translateY(-6px); }
-        }
-        
-        .recording-timer {
-            background: #dc4a4a;
-            color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
+        .input-area { padding: 12px 16px; background: var(--input-bg); display: flex; gap: 10px; align-items: center; border-top: 1px solid var(--border-color); }
+        #messageInput { flex: 1; padding: 10px 16px; border-radius: 24px; border: 1px solid var(--border-color); outline: none; background: var(--white); color: var(--text-main); }
+        .icon-btn { border: none; background: var(--primary); color: white; width: 42px; height: 42px; border-radius: 50%; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -263,9 +88,6 @@
                 <div class="agent-name" id="agentName">Loading...</div>
                 <div class="agent-status" id="agentStatus">Online</div>
             </div>
-            <div class="whatsapp-icon" id="whatsappIcon" style="display: none;">
-                <i class="fab fa-whatsapp"></i>
-            </div>
         </div>
         <div id="messages-area"></div>
         <div class="input-area">
@@ -274,12 +96,8 @@
             <button class="icon-btn" id="recordBtn"><i class="fas fa-microphone"></i></button>
         </div>
     </div>
-    
-    <!-- Image Expansion Modal -->
-    <div id="imageModal" class="image-modal" onclick="closeImageModal()">
-        <span class="close-modal">&times;</span>
-        <img id="expandedImage" alt="Expanded avatar">
-    </div>
+
+   
     
     <script type="module" src="JS/chat.js"></script>
 </body>

@@ -1,3 +1,4 @@
+<!-- FILE: verification.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,36 +14,93 @@
             box-sizing: border-box;
         }
 
+        /* Light Mode (Default) Variables */
+        :root {
+            --bg-body: #f8fafc;
+            --bg-container: white;
+            --bg-header: white;
+            --border-color: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-tertiary: #475569;
+            --text-muted: #94a3b8;
+            --bg-benefits: #f8fafc;
+            --bg-action: white;
+            --benefit-icon-bg: #ecfdf5;
+            --benefit-icon-color: #10b981;
+            --security-bg: #fefce8;
+            --security-border: #fef08a;
+            --security-text: #713f12;
+            --security-title: #854d0e;
+            --shadow-sm: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.05);
+            --btn-primary: #10b981;
+            --btn-primary-hover: #059669;
+            --nav-bg: white;
+            --nav-text: #94a3b8;
+            --nav-active: #10b981;
+            --back-btn-color: #1e293b;
+        }
+
+        /* Dark Mode Variables */
+        body.dark-mode {
+            --bg-body: #0f172a;
+            --bg-container: #1e293b;
+            --bg-header: #1e293b;
+            --border-color: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-tertiary: #cbd5e1;
+            --text-muted: #64748b;
+            --bg-benefits: #0f172a;
+            --bg-action: #1e293b;
+            --benefit-icon-bg: #064e3b;
+            --benefit-icon-color: #34d399;
+            --security-bg: #422006;
+            --security-border: #713f12;
+            --security-text: #fde68a;
+            --security-title: #fbbf24;
+            --shadow-sm: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.2);
+            --btn-primary: #059669;
+            --btn-primary-hover: #10b981;
+            --nav-bg: #1e293b;
+            --nav-text: #64748b;
+            --nav-active: #34d399;
+            --back-btn-color: #f1f5f9;
+        }
+
         body {
-            background-color: #f8fafc;
+            background-color: var(--bg-body);
             display: flex;
             justify-content: center;
             min-height: 100vh;
             font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease;
         }
 
         .mobile-container {
             width: 100%;
             max-width: 420px;
             height: 100vh;
-            background-color: white;
+            background-color: var(--bg-container);
             display: flex;
             flex-direction: column;
             position: relative;
             overflow-y: auto;
+            transition: background-color 0.3s ease;
         }
 
         /* Header */
         .header {
-            background: white;
+            background: var(--bg-header);
             padding: 1rem;
-            border-bottom: 0.0625rem solid #e2e8f0;
+            border-bottom: 0.0625rem solid var(--border-color);
             position: sticky;
             top: 0;
             z-index: 100;
             display: flex;
             align-items: center;
             gap: 1rem;
+            transition: background-color 0.3s ease, border-color 0.2s ease;
         }
 
         .back-btn {
@@ -51,14 +109,38 @@
             font-size: 1.2rem;
             cursor: pointer;
             padding: 0.5rem;
-            color: #1e293b;
+            color: var(--back-btn-color);
+            transition: color 0.2s ease;
         }
 
         .header-title {
             font-size: 1.2rem;
             font-weight: 600;
-            color: #1e293b;
+            color: var(--text-primary);
             flex: 1;
+            transition: color 0.2s ease;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle-btn {
+            background: var(--bg-benefits);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 5px 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+        .theme-toggle-btn i {
+            font-size: 14px;
+        }
+        .theme-toggle-btn:hover {
+            background: var(--border-color);
         }
 
         /* Content Area */
@@ -83,37 +165,42 @@
         h1 {
             font-size: 1.5rem;
             font-weight: 700;
-            color: #1e293b;
+            color: var(--text-primary);
             margin-bottom: 0.5rem;
+            transition: color 0.2s ease;
         }
 
         .subtitle {
             font-size: 0.875rem;
-            color: #64748b;
+            color: var(--text-secondary);
             line-height: 1.5;
+            transition: color 0.2s ease;
         }
 
         /* Benefits Card */
         .benefits-card {
-            background: #f8fafc;
+            background: var(--bg-benefits);
             border-radius: 1rem;
             padding: 1.25rem;
             margin-bottom: 1rem;
-            border: 0.0625rem solid #e2e8f0;
+            border: 0.0625rem solid var(--border-color);
+            transition: background-color 0.3s ease, border-color 0.2s ease;
         }
 
         .benefits-title {
             font-size: 1.125rem;
             font-weight: 600;
-            color: #1e293b;
+            color: var(--text-primary);
             margin-bottom: 0.75rem;
+            transition: color 0.2s ease;
         }
 
         .benefits-description {
-            color: #475569;
+            color: var(--text-tertiary);
             line-height: 1.5;
             margin-bottom: 1rem;
             font-size: 0.875rem;
+            transition: color 0.2s ease;
         }
 
         .benefits-list {
@@ -131,78 +218,87 @@
         .benefit-icon {
             width: 2rem;
             height: 2rem;
-            background: #ecfdf5;
+            background: var(--benefit-icon-bg);
             border-radius: 0.5rem;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            transition: background-color 0.2s ease;
         }
 
         .benefit-icon i {
             font-size: 1rem;
-            color: #10b981;
+            color: var(--benefit-icon-color);
         }
 
         .benefit-content h3 {
             font-size: 0.875rem;
             font-weight: 600;
-            color: #1e293b;
+            color: var(--text-primary);
             margin-bottom: 0.25rem;
+            transition: color 0.2s ease;
         }
 
         .benefit-content p {
             font-size: 0.75rem;
-            color: #64748b;
+            color: var(--text-secondary);
             line-height: 1.4;
+            transition: color 0.2s ease;
         }
 
         /* Action Card */
         .action-card {
-            background: white;
+            background: var(--bg-action);
             border-radius: 1rem;
             padding: 1.25rem;
             margin-bottom: 1rem;
-            border: 0.0625rem solid #e2e8f0;
-            box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.05);
+            border: 0.0625rem solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: background-color 0.3s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .price-section {
             text-align: center;
             margin-bottom: 1.5rem;
             padding-bottom: 1rem;
-            border-bottom: 0.0625rem solid #e2e8f0;
+            border-bottom: 0.0625rem solid var(--border-color);
+            transition: border-color 0.2s ease;
         }
 
         .price-label {
             font-size: 0.75rem;
-            color: #64748b;
+            color: var(--text-secondary);
             text-transform: uppercase;
             letter-spacing: 0.05em;
             margin-bottom: 0.5rem;
+            transition: color 0.2s ease;
         }
 
         .price-amount {
             font-size: 2.5rem;
             font-weight: 800;
-            color: #1e293b;
+            color: var(--text-primary);
+            transition: color 0.2s ease;
         }
 
         .price-currency {
             font-size: 1.25rem;
             font-weight: 600;
-            color: #475569;
+            color: var(--text-tertiary);
+            transition: color 0.2s ease;
         }
 
         .price-period {
             font-size: 0.75rem;
-            color: #94a3b8;
+            color: var(--text-muted);
+            transition: color 0.2s ease;
         }
 
         .payment-btn {
             width: 100%;
             padding: 0.875rem;
-            background: #10b981;
+            background: var(--btn-primary);
             color: white;
             border: none;
             border-radius: 0.75rem;
@@ -218,7 +314,7 @@
         }
 
         .payment-btn:hover {
-            background: #059669;
+            background: var(--btn-primary-hover);
         }
 
         .payment-btn:disabled {
@@ -232,10 +328,11 @@
 
         /* Security Box */
         .security-box {
-            background: #fefce8;
+            background: var(--security-bg);
             border-radius: 0.75rem;
             padding: 1rem;
-            border: 0.0625rem solid #fef08a;
+            border: 0.0625rem solid var(--security-border);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
         }
 
         .security-box-header {
@@ -247,19 +344,21 @@
 
         .security-box-header i {
             font-size: 1rem;
-            color: #eab308;
+            color: var(--security-title);
         }
 
         .security-box-header h4 {
             font-size: 0.75rem;
             font-weight: 600;
-            color: #854d0e;
+            color: var(--security-title);
+            transition: color 0.2s ease;
         }
 
         .security-box p {
             font-size: 0.7rem;
-            color: #713f12;
+            color: var(--security-text);
             line-height: 1.4;
+            transition: color 0.2s ease;
         }
 
         /* Trust Badges */
@@ -270,7 +369,8 @@
             gap: 1rem;
             margin-top: 1rem;
             padding-top: 1rem;
-            border-top: 0.0625rem solid #e2e8f0;
+            border-top: 0.0625rem solid var(--border-color);
+            transition: border-color 0.2s ease;
         }
 
         .trust-item {
@@ -278,26 +378,28 @@
             align-items: center;
             gap: 0.375rem;
             font-size: 0.7rem;
-            color: #64748b;
+            color: var(--text-secondary);
+            transition: color 0.2s ease;
         }
 
         .trust-item i {
             font-size: 0.75rem;
-            color: #10b981;
+            color: var(--benefit-icon-color);
         }
 
         /* Bottom Navigation */
         .bottom-nav {
-            border-top: 0.0625rem solid #e2e8f0;
-            background: white;
+            border-top: 0.0625rem solid var(--border-color);
+            background: var(--nav-bg);
             padding: 0.625rem 1.5rem;
             display: flex;
             justify-content: space-between;
+            transition: background-color 0.3s ease, border-color 0.2s ease;
         }
 
         .nav-item {
             text-decoration: none;
-            color: #94a3b8;
+            color: var(--nav-text);
             text-align: center;
             font-size: 0.7rem;
             transition: color 0.2s;
@@ -311,7 +413,17 @@
         }
 
         .nav-item.active {
-            color: #10b981;
+            color: var(--nav-active);
+        }
+
+        /* Spinner animation */
+        .fa-spinner {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
     </style>
 </head>
@@ -321,7 +433,10 @@
         <div class="header">
             <button class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i></button>
             <div class="header-title">Get Verified</div>
-            <div style="width: 2rem;"></div>
+            <button class="theme-toggle-btn" id="themeToggleBtn">
+                <i class="fas fa-moon"></i> 
+                <span id="themeToggleText">Dark</span>
+            </button>
         </div>
 
         <!-- Content Area -->
@@ -329,60 +444,19 @@
             <!-- Badge Section -->
             <div class="badge-section">
                 <div class="badge-icon">
-                    <i class="fas fa-shield-alt" style="color: #10b981;"></i>
+                    <i class="fas fa-shield-alt" style="color: var(--benefit-icon-color);"></i>
                 </div>
                 <h1>Get Your Verified Agent Badge 🛡️</h1>
                 <p class="subtitle">Stand out from the crowd, build instant trust with renters, and unlock the full power of LodgeMate.</p>
-            </div>
-
-            <!-- Benefits Card -->
-            <div class="benefits-card">
-                <div class="benefits-title">Why Get Verified?</div>
-                <p class="benefits-description">
-                    In the real estate market, trust is everything. Renters are <strong>5x more likely</strong> to contact and pay agents who have verified identities.
-                </p>
-                
-                <div class="benefits-list">
-                    <div class="benefit-item">
-                        <div class="benefit-icon">
-                            <i class="fas fa-certificate"></i>
-                        </div>
-                        <div class="benefit-content">
-                            <h3>Instant Credibility</h3>
-                            <p>Get a green 'Verified Agent' badge on your profile and listings.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="benefit-item">
-                        <div class="benefit-icon">
-                            <i class="fas fa-chart-line"></i>
-                        </div>
-                        <div class="benefit-content">
-                            <h3>Higher Visibility</h3>
-                            <p>Verified listings appear at the top of renter search results.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="benefit-item">
-                        <div class="benefit-icon">
-                            <i class="fas fa-shield-virus"></i>
-                        </div>
-                        <div class="benefit-content">
-                            <h3>Fraud Prevention</h3>
-                            <p>Help us keep LodgeMate safe, ensuring genuine agents get the genuine clients they deserve.</p>
-                        </div>
-                    </div>
-                </div>
             </div>
 
             <!-- Action Card -->
             <div class="action-card">
                 <div class="price-section">
                     <div class="price-label">Verification Fee</div>
-                    <!-- After -->
-<div class="price-amount">
-    <span class="price-currency">₦</span>100
-</div>
+                    <div class="price-amount">
+                        <span class="price-currency">₦</span>100
+                    </div>
                     <div class="price-period">one-time payment</div>
                 </div>
 
@@ -427,6 +501,7 @@
         </div>
     </div>
 
+    <script type="module" src="JS/theme.js"></script>
     <script type="module" src="JS/verification.js"></script>
 </body>
 </html>

@@ -37,9 +37,8 @@ const agentsGrid = document.getElementById('agentsGrid');
 const searchInput = document.getElementById('searchInput');
 const universitySelect = document.getElementById('universitySelect');
 const campusFilter = document.getElementById('campusFilter');
-const authNav = document.getElementById('authNav');
 
-// Load user's selected university from localStorage (set in index.html)
+// Load user's selected university from localStorage
 function loadUserUniversity() {
     const savedUni = localStorage.getItem('userUniversity');
     if (savedUni) {
@@ -85,10 +84,10 @@ universitySelect.addEventListener('change', () => {
 // Campus filter change handler
 campusFilter.addEventListener('change', applyCombinedFilters);
 
-// Search input handler with improved logic
+// Search input handler
 searchInput.addEventListener('input', applyCombinedFilters);
 
-// Listen to Firestore agents collection (loads data regardless of auth status)
+// Listen to Firestore agents collection
 function listenToCloudAgents() {
     onSnapshot(collection(db, "agents"), (snapshot) => {
         localAgentsCache = [];
@@ -114,14 +113,12 @@ function applyCombinedFilters() {
     const filtered = localAgentsCache.filter(agent => {
         const agentName = (agent.displayName || '').toLowerCase();
         
-        // Improved search: exact alphabetical matching from start
+        // Search evaluation logic
         let matchesSearch = true;
         if (queryText) {
-            // Split search into words and check if name starts with any search word
             const searchWords = queryText.split(/\s+/);
             matchesSearch = searchWords.some(searchWord => {
-                // Check if agent name starts with the search word
-                return agentName.startsWith(searchWord);
+                return agentName.includes(searchWord);
             });
         }
         
@@ -150,9 +147,10 @@ function renderAgents(list) {
         
         const imageSource = agent.photoURL || null;
         
+        // Use an inline SVG fallback path rather than a FontAwesome string 
         const avatarLayout = imageSource 
             ? `<img src="${imageSource}" alt="${escapeHtml(agent.displayName || 'Agent')}">`
-            : `<i class="fas fa-user"></i>`;
+            : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="var(--text-muted)" style="width:20px; height:20px;"><path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z"/></svg>`;
 
         card.innerHTML = `
             <div class="agent-avatar-frame">
@@ -161,12 +159,11 @@ function renderAgents(list) {
             <div class="agent-details">
                 <div class="agent-fullname">${escapeHtml(agent.displayName || 'Unnamed Agent')}</div>
                 <div class="agent-subtext">
-                    <i class="fas fa-graduation-cap" style="color: #818cf8; margin-right: 4px;"></i> 
                     ${escapeHtml(agent.university || 'General')} • ${escapeHtml(agent.campus || 'Main Campus')}
                 </div>
             </div>
             <div class="chevron-action">
-                <i class="fas fa-chevron-right"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" fill="currentColor" style="width: 10px; height: 10px;"><path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg>
             </div>
         `;
         
@@ -188,16 +185,7 @@ function escapeHtml(str) {
     });
 }
 
-// Auth state handler - only affects the auth button, not agent loading
-onAuthStateChanged(auth, (user) => {
-    if (user) {
-        authNav.href = "account.html";
-        authNav.innerHTML = '<i class="fas fa-user-circle"></i><br>Account';
-    } else {
-        authNav.href = "sign-up.html";
-        authNav.innerHTML = '<i class="fas fa-user-plus"></i><br>Agent';
-    }
-});
+
 
 function init() {
     loadUserUniversity();

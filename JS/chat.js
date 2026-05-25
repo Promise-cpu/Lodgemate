@@ -529,7 +529,7 @@ async function initChat() {
         // Load agent data first
         await loadAgentData();
         
-        // Then create/get conversation
+        // Then create/get conversationa
         conversationId = await getOrCreateConversation();
         
         if (conversationId) {
