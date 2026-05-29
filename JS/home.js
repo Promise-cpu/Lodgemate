@@ -16,18 +16,20 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
 
-// Complete university data with all campuses
+// Updated South East universities and polytechnics data
 const universityData = {
-    "UNN": ["Nsukka Main", "Enugu Campus"],
-    "UNIZIK": ["Awka Main", "Nnewi Campus", "Ifite-Ogwari Campus", "Agulu Campus"],
-    "COOU": ["Uli", "Igbariam", "Awka Campus"],
-    "FUTO": ["Owerri Main"],
-    "IMSU": ["Owerri Main", "Orlu Campus"],
-    "UNILAG": ["Akoka", "IDI-ARABA"],
-    "UI": ["Ibadan Main"],
-    "OAU": ["Ile-Ife"],
-    "UNIBEN": ["Ugbowo", "Ekenhuan"],
-    "UNIELIZADE": ["Ilara-Mokin"]
+    "ABSU": ["Uturu Main", "Okigwe Campus"],
+    "COOU": ["Uli Campus", "Igbariam Campus", "Awka Campus"],
+    "EBSU": ["Abakaliki Main", "Presco Campus", "Izzi Campus"],
+    "ESUT": ["Agbani Main", "Enugu City", "Parklane Campus"],
+    "IMSU": ["Owerri Main", "Orlu Campus", "Okigwe Campus"],
+    "FEDPOLYNEK": ["Nekede Main", "Ibagwa Annex"],
+    "FEDPOLYOKO": ["Oko Main", "Atani Campus"],
+    "FEDPOLYUNWANA": ["Unwana Main"],
+    "FUNAI": ["Ebonyi Main", "Presco Campus"],
+    "FUTO": ["Owerri Main", "Ogboko Campus"],
+    "UNIZIK": ["Awka Main", "Nnewi Campus", "Agulu Campus"],
+    "UNN": ["Nsukka Campus", "Enugu Campus", "Ituku-Ozalla"]
 };
 
 let localAgentsCache = [];
@@ -37,6 +39,31 @@ const agentsGrid = document.getElementById('agentsGrid');
 const searchInput = document.getElementById('searchInput');
 const universitySelect = document.getElementById('universitySelect');
 const campusFilter = document.getElementById('campusFilter');
+const contentArea = document.getElementById('contentArea');
+const header = document.getElementById('header');
+const bottomNav = document.getElementById('bottomNav');
+
+// Smart Navbar Auto-Hide on Scroll Setup
+let lastScrollTop = 0;
+if (contentArea) {
+    contentArea.addEventListener('scroll', () => {
+        let scrollTop = contentArea.scrollTop;
+        
+        // Ensure scrolling past a tiny threshold to prevent twitching
+        if (Math.abs(lastScrollTop - scrollTop) <= 5) return;
+
+        if (scrollTop > lastScrollTop && scrollTop > 60) {
+            // Scrolling down - hide navbars
+            header.classList.add('header-hidden');
+            if (bottomNav) bottomNav.classList.add('nav-hidden');
+        } else {
+            // Scrolling up - show navbars
+            header.classList.remove('header-hidden');
+            if (bottomNav) bottomNav.classList.remove('nav-hidden');
+        }
+        lastScrollTop = scrollTop;
+    });
+}
 
 // Load user's selected university from localStorage
 function loadUserUniversity() {
@@ -184,8 +211,6 @@ function escapeHtml(str) {
         return m;
     });
 }
-
-
 
 function init() {
     loadUserUniversity();

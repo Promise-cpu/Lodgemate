@@ -33,8 +33,13 @@ document.getElementById('becomeAgentBtn').addEventListener('click', () => {
 });
 
 document.getElementById('finishBtn').addEventListener('click', () => {
+    const name = document.getElementById('userNameInput').value.trim();
     const uni = document.getElementById('universitySelect').value;
+
+    if (!name) return alert('Please enter your name');
     if (!uni) return alert('Please select a university');
+
+    localStorage.setItem('userName', name);
     localStorage.setItem('userUniversity', uni);
     window.location.href = 'home.html';
 });

@@ -6,6 +6,8 @@
     <title>Lodgemate - Agent Registration</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Cropper.js CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
     
     <script type="module" src="JS/theme.js"></script>
 
@@ -56,12 +58,92 @@
         .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--primary); }
         .form-textarea { height: 100px; resize: none; }
         .submit-btn { width: 100%; background: var(--primary); border: none; color: white; padding: 14px; border-radius: 12px; font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-top: 24px; }
+        
+        /* Cropper Modal Styles */
+        .cropper-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .cropper-container {
+            max-width: 90%;
+            max-height: 70%;
+            background: #000;
+        }
+        .cropper-buttons {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+        .cropper-buttons button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .crop-confirm {
+            background: #4f46e5;
+            color: white;
+        }
+        .crop-cancel {
+            background: #ef4444;
+            color: white;
+        }
+        
+        /* Loading Spinner */
+        .loading-spinner {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1001;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--border-color);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+        
+        .delete-btn {
+            background: #dc2626;
+            margin-top: 10px;
+        }
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
     </style>
 </head>
 <body>
     <div class="mobile-container">
         <div class="top-nav">
-            <div class="back-icon" onclick="window.location.href='home.html'"><i class="fas fa-chevron-left"></i></div>
+            <div class="back-icon" onclick="window.location.href='account.html'"><i class="fas fa-chevron-left"></i></div>
             <div class="app-title">Agent Registration</div>
             <div style="width: 20px;"></div>
         </div>
@@ -93,23 +175,12 @@
                     <label class="form-label">University</label>
                     <select id="universitySelect" class="form-select">
                         <option value="" disabled selected>Select your University</option>
-                        <option value="UNN">University of Nigeria, Nsukka</option>
-                        <option value="UNIZIK">Nnamdi Azikiwe University</option>
-                        <option value="COOU">Chukwuemeka Odumegwu Ojukwu University</option>
-                        <option value="FUTO">Federal University of Technology, Owerri</option>
-                        <option value="IMSU">Imo State University</option>
-                        <option value="UNILAG">University of Lagos</option>
-                        <option value="UI">University of Ibadan</option>
-                        <option value="OAU">Obafemi Awolowo University</option>
-                        <option value="UNIBEN">University of Benin</option>
-                        <option value="UNIELIZADE">Elizade University</option>
                     </select>
                 </div>
 
                 <div class="form-group hidden" id="campusGroup">
                     <label class="form-label">Campus Location</label>
-                    <select id="campusSelect" class="form-select">
-                        </select>
+                    <select id="campusSelect" class="form-select"></select>
                 </div>
 
                 <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 20px 0;">
@@ -129,9 +200,28 @@
             </div>
             
             <button class="submit-btn" id="finishBtn">Complete Registration</button>
+            <button class="submit-btn delete-btn" id="deleteAccountBtn" style="display: none; background: #dc2626;">Delete Profile</button>
         </div>
     </div>
 
+    <!-- Cropper Modal -->
+    <div class="overlay" id="overlay"></div>
+    <div class="cropper-modal" id="cropperModal">
+        <div class="cropper-container">
+            <img id="cropperImage" style="max-width: 100%; max-height: 100%;">
+        </div>
+        <div class="cropper-buttons">
+            <button class="crop-confirm" id="cropConfirmBtn">Confirm Crop</button>
+            <button class="crop-cancel" id="cropCancelBtn">Cancel</button>
+        </div>
+    </div>
+    
+    <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Cropper.js JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
     <script type="module" src="JS/auth-guard.js"></script>
     <script type="module" src="JS/agent.js"></script>
 </body>

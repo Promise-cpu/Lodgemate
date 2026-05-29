@@ -21,6 +21,9 @@
         .form-group { margin-bottom: 1.5rem; }
         .form-label { display: block; color: #cbd5e1; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; margin-bottom: 0.5rem; }
         .form-select { width: 100%; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); padding: 14px; border-radius: 14px; color: white; font-size: 0.95rem; outline: none; }
+        .form-input { width: 100%; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); padding: 14px; border-radius: 14px; color: white; font-size: 0.95rem; outline: none; }
+        .form-input::placeholder { color: #64748b; }
+        .form-input:focus { border-color: #4f46e5; }
         .btn-start { width: 100%; background: linear-gradient(135deg, #4f46e5, #3b82f6); border: none; padding: 15px; border-radius: 14px; color: white; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; }
         .btn-start:hover { opacity: 0.9; }
 
@@ -43,23 +46,31 @@
             </div>
         </div>
 
+        <!-- NEW: Name + University screen -->
         <div class="view-frame hidden" id="uniScreen">
             <div class="welcome-card">
-                <h2 class="welcome-title">Select your campus</h2>
+                <h2 class="welcome-title">Let's get you set up</h2>
+                <p class="welcome-subtitle">Tell us a bit about yourself to find lodges near you.</p>
+                <div class="form-group">
+                    <label class="form-label">Your Name</label>
+                    <input type="text" id="userNameInput" class="form-input" placeholder="Enter your full name" />
+                </div>
                 <div class="form-group">
                     <label class="form-label">University</label>
                     <select id="universitySelect" class="form-select">
                         <option value="" disabled selected>Select your University</option>
-                        <option value="UNN">University of Nigeria, Nsukka</option>
-                        <option value="UNIZIK">Nnamdi Azikiwe University</option>
+                        <option value="ABSU">Abia State University</option>
+                        <option value="AEFUNAI">Alex Ekwueme Federal University Ndufu-Alike</option>
                         <option value="COOU">Chukwuemeka Odumegwu Ojukwu University</option>
-                        <option value="FUTO">Federal University of Technology, Owerri</option>
+                        <option value="EBSU">Ebonyi State University</option>
+                        <option value="ESUT">Enugu State University of Science and Technology</option>
+                        <option value="FPNEKEDE">Federal Polytechnic Nekede</option>
+                        <option value="FPOKO">Federal Polytechnic Oko</option>
+                        <option value="FPUNWANA">Federal Polytechnic Unwana</option>
+                        <option value="FUTO">Federal University of Technology Owerri</option>
                         <option value="IMSU">Imo State University</option>
-                        <option value="UNILAG">University of Lagos</option>
-                        <option value="UI">University of Ibadan</option>
-                        <option value="OAU">Obafemi Awolowo University</option>
-                        <option value="UNIBEN">University of Benin</option>
-                        <option value="UNIELIZADE">Elizade University</option>
+                        <option value="UNIZIK">Nnamdi Azikiwe University</option>
+                        <option value="UNN">University of Nigeria</option>
                     </select>
                 </div>
                 <button class="btn-start" id="finishBtn">Unlock Campus Lodging</button>

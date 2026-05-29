@@ -48,24 +48,120 @@
             padding: 20px; 
             overflow-y: auto; 
             background-color: var(--bg-body); 
-            display: flex;
-            flex-direction: column;
         }
         
-        .header { font-size: 1.5rem; font-weight: 700; margin-bottom: 30px; color: var(--text-main); }
-        .user-info { margin-bottom: 40px; color: var(--text-main); }
+        .header { font-size: 1.5rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; }
+        .user-info { color: var(--text-main); margin-bottom: 20px; }
         .user-name { font-size: 1.2rem; font-weight: 600; margin-top: 5px; }
-        
+
+        /* Guest welcome card */
+        .guest-welcome-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .guest-welcome-card .guest-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 1.6rem;
+            color: var(--primary);
+        }
+        body.dark-mode .guest-welcome-card .guest-avatar {
+            background: linear-gradient(135deg, #312e81, #4338ca);
+        }
+        .guest-welcome-card .guest-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+        .guest-welcome-card .guest-subtitle {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* Dynamic Verification Alert Banners */
+        .verification-alert {
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .verification-alert:hover {
+            transform: scale(0.99);
+        }
+        .verification-alert i {
+            font-size: 1.1rem;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+        .verification-alert.warning {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #b45309;
+        }
+        body.dark-mode .verification-alert.warning {
+            background: #78350f;
+            border: 1px solid #92400e;
+            color: #fef3c7;
+        }
+        .verification-alert.reject {
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #b91c1c;
+        }
+        body.dark-mode .verification-alert.reject {
+            background: #7f1d1d;
+            border: 1px solid #991b1b;
+            color: #fee2e2;
+        }
+
+        /* Grouped Card Container */
+        .menu-group {
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: var(--bg-white);
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .menu-group.danger-group {
+            border-color: #fecaca;
+        }
+
+        /* Divider between items inside a group */
+        .menu-group .menu-btn + .menu-btn {
+            border-top: 1px solid var(--border);
+            margin-bottom: 0;
+        }
+
         .menu-btn { 
             width: 100%; 
             padding: 15px; 
-            margin-bottom: 15px; 
-            border-radius: 12px; 
-            border: 1px solid var(--border); 
+            margin-bottom: 0;
+            border-radius: 0;
+            border: none;
             background: var(--bg-white); 
             cursor: pointer; 
             display: flex; 
             align-items: center; 
+            justify-content: space-between;
             gap: 15px; 
             font-weight: 500; 
             font-size: 1rem; 
@@ -73,15 +169,145 @@
             transition: all 0.2s ease; 
             color: var(--text-main); 
         }
-        .menu-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .menu-btn:hover { background: var(--bg-body); }
         .menu-btn i { width: 20px; text-align: center; }
         
-        .danger { color: #ef4444; border-color: #fecaca; margin-top: auto; }
-        .danger:hover { background: #fef2f2; }
+        .menu-left { display: flex; align-items: center; gap: 15px; }
 
-        /* ==========================================================================
-           PIXEL-PERFECT NAVIGATION STYLES FROM HOME PAGE
-           ========================================================================== */
+        /* Sign Up as Agent button — styled with a subtle primary accent */
+        .signup-agent-btn {
+            color: var(--primary) !important;
+        }
+        .signup-agent-btn:hover {
+            background: #eef2ff !important;
+        }
+        body.dark-mode .signup-agent-btn:hover {
+            background: #1e1b4b !important;
+        }
+        .agent-badge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: #e0e7ff;
+            color: var(--primary);
+            border-radius: 20px;
+            padding: 2px 8px;
+            margin-left: 6px;
+            white-space: nowrap;
+        }
+        body.dark-mode .agent-badge {
+            background: #312e81;
+            color: #a5b4fc;
+        }
+
+        /* Blue Verification Tick Styling */
+        .verification-tick {
+            color: #3b82f6;
+            font-size: 1.1rem !important;
+            margin-left: auto;
+        }
+        
+        .danger { color: #ef4444; }
+        .danger:hover { background: #fef2f2 !important; }
+        
+        .signout-btn { color: #ef4444; }
+        .signout-btn:hover { background: #fef2f2 !important; }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.3s;
+            border-radius: 24px;
+        }
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+        input:checked + .toggle-slider {
+            background-color: var(--primary);
+        }
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: var(--bg-white);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 380px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 20px;
+            position: relative;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .modal-header h3 {
+            color: var(--text-main);
+            font-size: 1.2rem;
+        }
+        .modal-close {
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+        }
+        .modal-body {
+            color: var(--text-main);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+        .modal-body h4 {
+            margin-top: 15px;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        .modal-body p {
+            margin-bottom: 10px;
+        }
+
+        /* Bottom Nav Area styles */
         .bottom-nav { 
             border-top: 1px solid var(--border); 
             background: var(--bg-white); 
@@ -107,28 +333,163 @@
         }
         
         .nav-item.active { color: var(--primary); }
+
+        /* Utility */
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
     <div class="mobile-container">
         <div class="content-area">
             <div class="header">Account</div>
-            <div class="user-info">
-                <span>Welcome,</span>
-                <div id="userName" class="user-name">Loading...</div>
+
+            <!-- ===================== GUEST VIEW ===================== -->
+            <div id="guestView" class="hidden">
+                <div class="guest-welcome-card">
+                    <div class="guest-avatar"><i class="fas fa-user"></i></div>
+                    <div class="guest-title">Welcome, <span id="guestName">there</span>!</div>
+                    <div class="guest-subtitle">Browse freely — sign up when you're ready.</div>
+                </div>
+
+                <!-- Sign Up as Agent -->
+                <div class="menu-group">
+                    <button class="menu-btn signup-agent-btn" onclick="window.location.href='sign-up.html'">
+                        <div class="menu-left">
+                            <i class="fas fa-user-tie"></i>
+                            Sign Up as a Lodge Agent
+                            <span class="agent-badge">Agents only</span>
+                        </div>
+                        <i class="fas fa-chevron-right" style="font-size:0.85rem;"></i>
+                    </button>
+                </div>
+
+                <!-- Appearance -->
+                <div class="menu-group">
+                    <button class="menu-btn" id="appearanceBtnGuest">
+                        <div class="menu-left"><i class="fas fa-moon"></i> Appearance</div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="themeToggleBtnGuest">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </button>
+                </div>
+
+                <!-- Legal -->
+                <div class="menu-group">
+                    <button class="menu-btn" id="termsBtnGuest">
+                        <div class="menu-left"><i class="fas fa-file-contract"></i> Terms of Service</div>
+                        <i class="fas fa-chevron-right" style="color:var(--text-muted);font-size:0.85rem;"></i>
+                    </button>
+                    <button class="menu-btn" id="privacyBtnGuest">
+                        <div class="menu-left"><i class="fas fa-shield-alt"></i> Privacy Policy</div>
+                        <i class="fas fa-chevron-right" style="color:var(--text-muted);font-size:0.85rem;"></i>
+                    </button>
+                </div>
             </div>
-            
-            <button class="menu-btn" onclick="window.location.href='profile.html'"><i class="fas fa-user-edit"></i> Edit Profile</button>
-            <button class="menu-btn" onclick="window.location.href='agent.html'"><i class="fas fa-user-shield"></i> Edit Agency Information</button>
-            <button class="menu-btn" onclick="window.location.href='verification.html'"><i class="fas fa-check-circle"></i> Get Verified</button>
-            
-            <button class="menu-btn" id="themeToggleBtn"><i class="fas fa-moon"></i> Toggle Dark Mode</button>
-            
-            <button class="menu-btn" id="signOutBtn"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
-            <button class="menu-btn danger" id="deleteAccountBtn"><i class="fas fa-trash"></i> Delete Account</button>
+            <!-- ==================== END GUEST VIEW =================== -->
+
+
+            <!-- ==================== SIGNED-IN VIEW ================== -->
+            <div id="signedInView" class="hidden">
+                <div class="user-info">
+                    <span>Welcome,</span>
+                    <div id="userName" class="user-name">Loading...</div>
+                </div>
+
+                <div id="verificationAlertContainer"></div>
+
+                <!-- Group 1: Profile & Agency -->
+                <div class="menu-group">
+                    <button class="menu-btn" onclick="window.location.href='profile.html'">
+                        <div class="menu-left"><i class="fas fa-user-edit"></i> Edit Profile</div>
+                        <i class="fas fa-chevron-right" style="color:var(--text-muted);font-size:0.85rem;"></i>
+                    </button>
+                    <button class="menu-btn" onclick="window.location.href='agent.html'">
+                        <div class="menu-left"><i class="fas fa-user-shield"></i> Edit Agency Information</div>
+                        <i class="fas fa-chevron-right" style="color:var(--text-muted);font-size:0.85rem;"></i>
+                    </button>
+                    <button class="menu-btn" id="getVerifiedBtn" onclick="window.location.href='verification.html'">
+                        <div class="menu-left" id="getVerifiedContent">
+                            <i class="fas fa-check-circle"></i> Get Verified
+                        </div>
+                        <i class="fas fa-chevron-right" style="color:var(--text-muted);font-size:0.85rem;"></i>
+                    </button>
+                </div>
+
+                <!-- Group 2: Appearance -->
+                <div class="menu-group">
+                    <button class="menu-btn" id="appearanceBtn">
+                        <div class="menu-left"><i class="fas fa-moon"></i> Appearance</div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="themeToggleBtn">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </button>
+                </div>
+
+                <!-- Group 3: Legal -->
+                <div class="menu-group">
+                    <button class="menu-btn" id="termsBtn">
+                        <div class="menu-left"><i class="fas fa-file-contract"></i> Terms of Service</div>
+                        <i class="fas fa-chevron-right" style="color:var(--text-muted);font-size:0.85rem;"></i>
+                    </button>
+                    <button class="menu-btn" id="privacyBtn">
+                        <div class="menu-left"><i class="fas fa-shield-alt"></i> Privacy Policy</div>
+                        <i class="fas fa-chevron-right" style="color:var(--text-muted);font-size:0.85rem;"></i>
+                    </button>
+                </div>
+
+                <!-- Group 4: Danger Zone -->
+                <div class="menu-group danger-group">
+                    <button class="menu-btn signout-btn" id="signOutBtn">
+                        <div class="menu-left"><i class="fas fa-sign-out-alt"></i> Log Out</div>
+                        <i class="fas fa-chevron-right" style="color:#ef4444;font-size:0.85rem;"></i>
+                    </button>
+                    <button class="menu-btn danger" id="deleteAccountBtn">
+                        <div class="menu-left"><i class="fas fa-trash"></i> Delete Account</div>
+                        <i class="fas fa-chevron-right" style="color:#ef4444;font-size:0.85rem;"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- ================== END SIGNED-IN VIEW ================ -->
+
         </div>
         
         <script type="module" src="JS/navigation.js"></script>
+    </div>
+    
+    <!-- Terms Modal -->
+    <div class="modal-overlay" id="termsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Terms of Service</h3>
+                <span class="modal-close" onclick="document.getElementById('termsModal').style.display='none'">&times;</span>
+            </div>
+            <div class="modal-body">
+                <h4>1. Acceptance of Terms</h4>
+                <p>By creating an account or using LodgeMate, you agree to these Terms.</p>
+                <h4>2. Description of Service</h4>
+                <p>LodgeMate is a digital platform designed to allow accommodation and lodge agents to upload, list, and advertise listings.</p>
+                <h4>3. Verification & Payments</h4>
+                <p>Verification requires the submission of specific personal or business identification documents and the payment of a non-refundable verification fee processed securely via Paystack.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Privacy Modal -->
+    <div class="modal-overlay" id="privacyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Privacy Policy</h3>
+                <span class="modal-close" onclick="document.getElementById('privacyModal').style.display='none'">&times;</span>
+            </div>
+            <div class="modal-body">
+                <h4>1. What We Collect</h4>
+                <p>Account, business data, and personal identification documents submitted strictly for processing the profile verification checks.</p>
+                <h4>2. Storage & Security</h4>
+                <p>Your document assets are secured using enterprise rules across Google Firebase platforms.</p>
+            </div>
+        </div>
     </div>
     
     <script type="module" src="JS/account.js"></script>

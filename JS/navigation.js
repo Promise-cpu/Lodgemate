@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
 // Dedicated Firebase Instance Config
 const firebaseConfig = {
@@ -15,7 +15,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-// 1. Locate the container and inject the navbar HTML immediately
+// 1. Locate the container and inject the navbar HTML
 const container = document.querySelector(".mobile-container") || document.body;
 
 const navHTML = `
@@ -39,70 +39,22 @@ const navHTML = `
             <br>Chat
         </a>
         
-        <a href="#" id="authNav" class="nav-item">
+        <a href="account.html" id="authNav" class="nav-item">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor">
                 <path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z"/>
             </svg>
-            <br><span id="authLabel">Account</span>
+            <br>Account
         </a>
     </div>
 `;
 
 container.insertAdjacentHTML('beforeend', navHTML);
 
-// Global tracked variable to store user state context
-let currentUserSession = null;
-
-// Track the authentic live user state straight from Firebase core
-onAuthStateChanged(auth, (user) => {
-    currentUserSession = user;
-});
-
-// 2. Intercept Click Event Flow
-const authNavElement = document.getElementById("authNav");
-if (authNavElement) {
-    authNavElement.addEventListener("click", function(e) {
-        e.preventDefault(); // Stop raw layout redirection anchor jumps
-        
-        if (currentUserSession) {
-            // USER IS SIGNED IN: Go directly to profile dashboard with NO alerts
-            window.location.href = "account.html";
-        } else {
-            // USER IS NOT SIGNED IN: Ask confirmation check first
-            const proceedToSignup = confirm("Do you want to become a lodge agent?");
-            if (proceedToSignup) {
-                window.location.href = "sign-up.html";
-            }
-        }
-    });
-}
-
-// Auth state handler - Elements are safely queried INSIDE the function 
-// to give navigation.js time to paint them onto the page frame first.
-onAuthStateChanged(auth, (user) => {
-    const authNav = document.getElementById('authNav');
-    const authLabel = document.getElementById('authLabel');
-    const iconLoggedIn = document.getElementById('icon-logged-in');
-    const iconLoggedOut = document.getElementById('icon-logged-out');
-
-    if (user) {
-        if (authNav) authNav.href = "account.html";
-        if (authLabel) authLabel.textContent = "Account";
-        if (iconLoggedIn) iconLoggedIn.style.display = "inline-block";
-        if (iconLoggedOut) iconLoggedOut.style.display = "none";
-    } else {
-        if (authNav) authNav.href = "sign-up.html";
-        if (authLabel) authLabel.textContent = "Agent";
-        if (iconLoggedIn) iconLoggedIn.style.display = "none";
-        if (iconLoggedOut) iconLoggedOut.style.display = "inline-block";
-    }
-});
-
-// 3. Apply active CSS classes depending on the URL path name
+// 2. Apply active CSS classes
 const currentPath = window.location.pathname;
 if (currentPath.includes("home.html")) document.getElementById("nav-home")?.classList.add("active");
 if (currentPath.includes("updates.html")) document.getElementById("nav-updates")?.classList.add("active");
 if (currentPath.includes("chat-catalogue.html")) document.getElementById("nav-chat")?.classList.add("active");
-if (currentPath.includes("sign-up.html") || currentPath.includes("account.html")) {
+if (currentPath.includes("account.html")) {
     document.getElementById("authNav")?.classList.add("active");
 }

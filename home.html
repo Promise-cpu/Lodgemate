@@ -28,10 +28,25 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body { background-color: var(--bg-body); display: flex; justify-content: center; min-height: 100vh; }
-        .mobile-container { width: 100%; max-width: 420px; height: 100vh; background-color: var(--bg-white); display: flex; flex-direction: column; position: relative; transition: background 0.3s; }
+        body { background-color: var(--bg-body); display: flex; justify-content: center; min-height: 100vh; overflow: hidden; }
+        .mobile-container { width: 100%; max-width: 420px; height: 100vh; background-color: var(--bg-white); display: flex; flex-direction: column; position: relative; transition: background 0.3s; overflow: hidden; }
 
-        .header { background: var(--bg-white); padding: 15px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; transition: background 0.3s; }
+        /* Smooth Transitioning Headers & Navbars */
+        .header { 
+            background: var(--bg-white); 
+            padding: 15px; 
+            border-bottom: 1px solid var(--border); 
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100; 
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s; 
+        }
+        .header-hidden {
+            transform: translateY(-100%);
+        }
+
         .search-row { display: flex; width: 100%; gap: 8px; align-items: center; }
         
         .search-container { flex: 1; position: relative; display: flex; align-items: center; }
@@ -45,7 +60,14 @@
         .campus-select { appearance: none; background-color: var(--primary); color: white; padding: 10px 25px 10px 10px; border-radius: 10px; border: none; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
         .campus-select option { background-color: var(--bg-white); color: var(--text-main); }
 
-        .content-area { flex: 1; padding: 16px; overflow-y: auto; background-color: var(--bg-body); }
+        /* Scroll Area Padding Adjustments to Accommodate Fixed Positions */
+        .content-area { 
+            flex: 1; 
+            padding: 76px 16px 70px 16px; 
+            overflow-y: auto; 
+            background-color: var(--bg-body); 
+            -webkit-overflow-scrolling: touch;
+        }
         .agents-list-container { display: flex; flex-direction: column; gap: 12px; }
         
         .agent-rectangular-card { 
@@ -84,12 +106,21 @@
         
         .chevron-action { color: var(--border); font-size: 0.85rem; padding-left: 8px; }
 
-       .bottom-nav { 
+        .bottom-nav { 
             border-top: 1px solid var(--border); 
             background: var(--bg-white); 
             padding: 10px 24px; 
             display: flex; 
             justify-content: space-between; 
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .nav-hidden {
+            transform: translateY(100%);
         }
         
         .nav-item { 
@@ -114,7 +145,7 @@
 </head>
 <body>
     <div class="mobile-container">
-        <div class="header">
+        <div class="header" id="header">
             <div class="search-row">
                 <div class="search-container">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor">
@@ -126,16 +157,18 @@
                     <div class="campus-select-wrapper">
                         <select id="universitySelect" class="campus-select">
                             <option value="">All Universities</option>
-                            <option value="UNN">UNN</option>
-                            <option value="UNIZIK">UNIZIK</option>
+                            <option value="ABSU">ABSU</option>
                             <option value="COOU">COOU</option>
-                            <option value="FUTO">FUTO</option>
+                            <option value="EBSU">EBSU</option>
+                            <option value="ESUT">ESUT</option>
                             <option value="IMSU">IMSU</option>
-                            <option value="UNILAG">UNILAG</option>
-                            <option value="UI">UI</option>
-                            <option value="OAU">OAU</option>
-                            <option value="UNIBEN">UNIBEN</option>
-                            <option value="UNIELIZADE">Elizade</option>
+                            <option value="FEDPOLYNEK">FEDPOLYNEK</option>
+                            <option value="FEDPOLYOKO">FEDPOLYOKO</option>
+                            <option value="FEDPOLYUNWANA">FEDPOLYUNWANA</option>
+                            <option value="FUNAI">FUNAI</option>
+                            <option value="FUTO">FUTO</option>
+                            <option value="UNIZIK">UNIZIK</option>
+                            <option value="UNN">UNN</option>
                         </select>
                     </div>
                     <div class="campus-select-wrapper">
@@ -147,11 +180,13 @@
             </div>
         </div>
 
-        <div class="content-area">
+        <div class="content-area" id="contentArea">
             <div class="agents-list-container" id="agentsGrid"></div>
         </div>
 
-      <script type="module" src="JS/navigation.js"></script>
+        <div id="bottomNav" class="bottom-nav-container">
+             <script type="module" src="JS/navigation.js"></script>
+        </div>
     </div>
     <script type="module" src="JS/home.js"></script>
 </body>
